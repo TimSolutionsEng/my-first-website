@@ -1,0 +1,2767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Harvesters Christian Ministries</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&family=Pinyon+Script&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C; --gold-light: #F0D080; --gold-dark: #8B6914;
+    --navy: #0A1628; --navy-mid: #12234A; --navy-light: #1E3A6E;
+    --white: #F8F4EC; --text: #E8DFC8; --gray: #7A8BA8;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--navy); color:var(--text); font-family:'Lato',sans-serif; overflow-x:hidden; }
+
+  #preloader { position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.8s; }
+  #preloader.hidden { opacity:0;pointer-events:none; }
+  .cross-anim { width:60px;height:60px;position:relative;animation:pulse 1.2s ease-in-out infinite; }
+  .cross-anim::before,.cross-anim::after { content:'';position:absolute;background:var(--gold);border-radius:4px; }
+  .cross-anim::before { width:12px;height:60px;left:24px;top:0; }
+  .cross-anim::after { width:60px;height:12px;left:0;top:20px; }
+  @keyframes pulse { 0%,100%{opacity:.4;transform:scale(.9)} 50%{opacity:1;transform:scale(1.1)} }
+
+  #topbar { position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,22,40,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:70px; }
+  .logo-wrap { display:flex;align-items:center;gap:12px;text-decoration:none;cursor:pointer; }
+  #logo-img-display { height:48px;width:48px;object-fit:contain;border-radius:4px;display:none; }
+  .logo-cross { width:36px;height:36px;position:relative;flex-shrink:0; }
+  .logo-cross::before,.logo-cross::after { content:'';position:absolute;background:var(--gold);border-radius:3px; }
+  .logo-cross::before { width:8px;height:36px;left:14px;top:0; }
+  .logo-cross::after { width:36px;height:8px;left:0;top:10px; }
+  .logo-text { font-family:'Cinzel',serif;font-size:13px;font-weight:700;color:var(--gold);line-height:1.3;letter-spacing:1px; }
+  .logo-text span { display:block;font-size:10px;color:var(--gold-light);font-weight:400;letter-spacing:2px; }
+  nav { display:flex;align-items:center;gap:4px; }
+  nav a { font-family:'Cinzel',serif;font-size:11px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 12px;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s; }
+  nav a:hover { color:var(--gold); }
+  .nav-btns { display:flex;gap:10px;align-items:center; }
+  .btn-login { font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;color:var(--gold);border:1px solid var(--gold);background:transparent;padding:8px 18px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-transform:uppercase; }
+  .btn-login:hover { background:var(--gold);color:var(--navy); }
+  .btn-join { font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;color:var(--navy);background:var(--gold);border:1px solid var(--gold);padding:8px 18px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-transform:uppercase;font-weight:700; }
+  .btn-join:hover { background:var(--gold-light); }
+
+  #hero { min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 30% 50%, #1E3A6E 0%, #0A1628 60%); }
+  .hero-bg { position:absolute;inset:0;background-image:radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),radial-gradient(circle at 20% 80%, rgba(201,168,76,0.05) 0%, transparent 40%); }
+  .hero-pattern { position:absolute;inset:0;opacity:0.03;background-image:repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);background-size:20px 20px; }
+  .hero-content { position:relative;text-align:center;padding:0 20px;animation:heroFade 1.2s ease-out; }
+  @keyframes heroFade { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .hero-church-name { margin-bottom:20px; }
+  .hero-name-script { font-family:'Great Vibes',cursive;font-size:clamp(56px,10vw,120px);color:var(--gold);line-height:1.05;text-shadow:0 0 60px rgba(201,168,76,0.4),0 4px 20px rgba(0,0,0,0.5);letter-spacing:2px; }
+  .hero-name-sub { font-family:'Cinzel',serif;font-size:clamp(11px,1.8vw,18px);letter-spacing:8px;color:var(--white);text-transform:uppercase;margin-top:4px;opacity:0.85; }
+  .hero-badge { display:inline-block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:8px 24px;border-radius:2px;margin-bottom:30px;text-transform:uppercase;background:rgba(201,168,76,0.05); }
+  h1.hero-title { font-family:'Cinzel Decorative',serif;font-size:clamp(28px,5vw,64px);font-weight:900;color:var(--white);line-height:1.1;text-shadow:0 0 60px rgba(201,168,76,0.3);margin-bottom:10px; }
+  h1.hero-title .gold { color:var(--gold); }
+  .hero-sub { font-family:'Cinzel',serif;font-size:clamp(12px,2vw,18px);color:var(--gold-light);letter-spacing:3px;margin-bottom:30px;text-transform:uppercase; }
+  .hero-verse { font-style:italic;font-size:15px;color:var(--gray);max-width:500px;margin:0 auto 40px;line-height:1.7; }
+  .hero-ctas { display:flex;gap:16px;justify-content:center;flex-wrap:wrap; }
+  .cta-primary { font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;background:var(--gold);color:var(--navy);padding:16px 36px;border:none;border-radius:2px;cursor:pointer;text-transform:uppercase;font-weight:700;transition:all 0.3s;box-shadow:0 8px 30px rgba(201,168,76,0.3); }
+  .cta-primary:hover { background:var(--gold-light);transform:translateY(-2px); }
+  .cta-secondary { font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;background:transparent;color:var(--gold);padding:16px 36px;border:1px solid var(--gold);border-radius:2px;cursor:pointer;text-transform:uppercase;transition:all 0.3s; }
+  .cta-secondary:hover { background:rgba(201,168,76,0.1);transform:translateY(-2px); }
+  .visitor-counter { margin-top:50px;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Cinzel',serif;font-size:11px;color:var(--gray);letter-spacing:2px; }
+  .visitor-dot { width:8px;height:8px;background:#4CAF50;border-radius:50%;animation:blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .scroll-hint { position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gray);text-transform:uppercase;animation:bounce 2s infinite; }
+  .scroll-hint::after { content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent); }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+
+  section { padding:90px 40px; }
+  .section-label { font-family:'Cinzel',serif;font-size:11px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:12px; }
+  .section-title { font-family:'Cinzel Decorative',serif;font-size:clamp(22px,3.5vw,42px);color:var(--white);margin-bottom:16px;line-height:1.2; }
+  .section-divider { width:60px;height:2px;background:linear-gradient(to right,var(--gold),var(--gold-dark));margin-bottom:30px; }
+  .section-divider.center { margin:0 auto 40px; }
+  .section-desc { font-size:16px;color:var(--gray);line-height:1.8;max-width:600px; }
+
+  #about { background:var(--navy-mid); }
+  .about-grid { max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center; }
+  .about-image-stack { position:relative;height:420px; }
+  .about-img-main { position:absolute;top:0;left:0;right:40px;bottom:40px;background:linear-gradient(135deg,var(--navy-light),var(--navy-mid));border:1px solid rgba(201,168,76,0.3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:80px; }
+  .about-img-accent { position:absolute;bottom:0;right:0;width:200px;height:200px;border:3px solid var(--gold);border-radius:4px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px; }
+  .big-num { font-family:'Cinzel Decorative',serif;font-size:42px;color:var(--gold); }
+  .big-label { font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gray);text-align:center;text-transform:uppercase; }
+  .about-stats { display:flex;gap:30px;margin-top:30px;flex-wrap:wrap; }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Cinzel Decorative',serif;font-size:28px;color:var(--gold); }
+  .stat-label { font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gray);text-transform:uppercase; }
+
+  #pastor { background:var(--navy);position:relative;overflow:hidden; }
+  .pastor-grid { max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:center; }
+  .pastor-photo { width:100%;aspect-ratio:3/4;max-width:360px;background:linear-gradient(160deg,var(--navy-light),var(--navy));border:1px solid rgba(201,168,76,0.3);border-radius:4px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center; }
+  .pastor-photo-tag { position:absolute;bottom:20px;left:20px;right:20px;background:rgba(10,22,40,0.9);border-left:3px solid var(--gold);padding:14px 16px; }
+  .pastor-photo-tag .name { font-family:'Cinzel',serif;font-size:15px;color:var(--white);font-weight:600; }
+  .pastor-photo-tag .ptitle { font-size:12px;color:var(--gold);letter-spacing:1px; }
+  .pastor-quote { font-family:'Cinzel Decorative',serif;font-size:80px;color:var(--gold);opacity:0.15;line-height:1;margin-bottom:-20px;display:block; }
+  .pastor-bio { font-size:16px;line-height:1.9;color:var(--gray);margin:20px 0; }
+  .contact-pastor-btn { display:inline-flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--navy);background:var(--gold);padding:14px 28px;border:none;border-radius:2px;cursor:pointer;text-transform:uppercase;font-weight:700;transition:all 0.3s; }
+  .contact-pastor-btn:hover { background:var(--gold-light); }
+
+  #schedule { background:var(--navy-mid); }
+  .schedule-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;margin-top:50px; }
+  .schedule-card { background:var(--navy);border:1px solid rgba(201,168,76,0.2);padding:32px;border-radius:4px;position:relative;overflow:hidden;transition:all 0.3s; }
+  .schedule-card:hover { border-color:var(--gold);transform:translateY(-4px); }
+  .schedule-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),transparent); }
+  .sday { font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:8px; }
+  .sname { font-family:'Cinzel',serif;font-size:18px;color:var(--white);margin-bottom:10px; }
+  .stime { font-size:14px;color:var(--gray); }
+  .sicon { position:absolute;top:24px;right:24px;font-size:28px;opacity:0.3; }
+
+  #programmes { background:var(--navy); }
+  .prog-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px; }
+  .prog-card { background:var(--navy-mid);border:1px solid rgba(201,168,76,0.2);padding:28px;border-radius:4px;transition:all 0.3s; }
+  .prog-card:hover { border-color:var(--gold); }
+  .prog-icon { font-size:32px;margin-bottom:14px; }
+  .prog-name { font-family:'Cinzel',serif;font-size:16px;color:var(--white);margin-bottom:8px; }
+  .prog-desc { font-size:14px;color:var(--gray);line-height:1.7; }
+
+  #gallery { background:var(--navy-mid); }
+  .gallery-wrap { max-width:1200px;margin:0 auto;text-align:center; }
+  .gallery-tabs { display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap; }
+  .gtab { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;padding:10px 24px;border:1px solid rgba(201,168,76,0.3);background:transparent;color:var(--gray);cursor:pointer;border-radius:2px;text-transform:uppercase;transition:all 0.2s; }
+  .gtab.active,.gtab:hover { background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700; }
+  .gallery-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:16px; }
+  .gallery-item { aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;cursor:pointer;background:var(--navy-light);border:1px solid rgba(201,168,76,0.15);display:flex;align-items:center;justify-content:center;font-size:36px;transition:all 0.3s; }
+  .gallery-item:hover { border-color:var(--gold);transform:scale(1.02); }
+  .gallery-item:nth-child(1) { grid-column:span 2; }
+  .hover-overlay { position:absolute;inset:0;background:rgba(10,22,40,0.85);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s; }
+  .gallery-item:hover .hover-overlay { opacity:1; }
+  .hover-overlay span { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase; }
+  #upload-btn { display:none;margin-top:40px;align-items:center;gap:10px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);border:1px dashed var(--gold);padding:16px 32px;background:transparent;cursor:pointer;border-radius:4px;text-transform:uppercase;transition:all 0.2s; }
+  #upload-btn:hover { background:rgba(201,168,76,0.08); }
+
+  #branches { background:var(--navy); }
+  .branches-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px; }
+  .branch-card { background:var(--navy-mid);border:1px solid rgba(201,168,76,0.2);padding:30px;border-radius:4px;transition:all 0.3s; }
+  .branch-card:hover { border-color:var(--gold); }
+  .branch-marker { width:40px;height:40px;background:rgba(201,168,76,0.1);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:16px; }
+  .branch-name { font-family:'Cinzel',serif;font-size:16px;color:var(--white);margin-bottom:8px; }
+  .branch-loc { font-size:13px;color:var(--gray);margin-bottom:6px; }
+  .branch-pastor-txt { font-size:12px;color:var(--gold);letter-spacing:1px; }
+
+  #community { background:var(--navy-mid); }
+  .community-grid { display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:start;margin-top:50px; }
+  .thread-preview { background:var(--navy);border:1px solid rgba(201,168,76,0.2);border-radius:4px;overflow:hidden; }
+  .thread-header { padding:16px 20px;border-bottom:1px solid rgba(201,168,76,0.15);display:flex;justify-content:space-between;align-items:center; }
+  .thread-header span { font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase; }
+  .thread-item { padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:background 0.2s; }
+  .thread-item:hover { background:rgba(201,168,76,0.04); }
+  .t-author { font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:4px; }
+  .t-content { font-size:13px;color:var(--gray);line-height:1.5; }
+  .t-meta { font-size:11px;color:rgba(122,139,168,0.6);margin-top:6px; }
+  .community-cta-box { background:linear-gradient(135deg,var(--navy),var(--navy-mid));border:1px solid rgba(201,168,76,0.3);border-radius:4px;padding:36px;text-align:center; }
+  .community-cta-box .cta-icon { font-size:48px;margin-bottom:16px; }
+  .community-cta-box h3 { font-family:'Cinzel',serif;font-size:20px;color:var(--white);margin-bottom:12px; }
+  .community-cta-box p { font-size:14px;color:var(--gray);line-height:1.7;margin-bottom:24px; }
+  .features-list { text-align:left;margin-bottom:24px;list-style:none; }
+  .features-list li { display:flex;align-items:center;gap:10px;font-size:13px;color:var(--gray);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05); }
+  .features-list li::before { content:'✦';color:var(--gold);font-size:8px; }
+
+  #contact { background:var(--navy-mid); }
+  .contact-grid { display:grid;grid-template-columns:1fr 1.4fr;gap:60px;margin-top:50px; }
+  .ci-h3 { font-family:'Cinzel',serif;font-size:20px;color:var(--white);margin-bottom:24px; }
+  .contact-item { display:flex;gap:14px;margin-bottom:24px;align-items:flex-start; }
+  .ci-icon { width:44px;height:44px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0; }
+  .ci-label { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:4px; }
+  .ci-val { font-size:14px;color:var(--gray); }
+  .contact-form-wrap { background:var(--navy);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:36px; }
+  .form-title { font-family:'Cinzel',serif;font-size:18px;color:var(--white);margin-bottom:24px; }
+  .form-row { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px; }
+  .form-group select,.form-group input,.form-group textarea { width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:12px 16px;border-radius:4px;font-family:'Lato',sans-serif;font-size:14px;outline:none;transition:border 0.2s;-webkit-appearance:none; }
+  .form-group select option { background:var(--navy); }
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--gold); }
+  .form-group textarea { resize:vertical;min-height:100px; }
+  .form-submit { width:100%;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;background:var(--gold);color:var(--navy);padding:16px;border:none;border-radius:2px;cursor:pointer;text-transform:uppercase;font-weight:700;transition:all 0.3s; }
+  .form-submit:hover { background:var(--gold-light); }
+
+  footer { background:var(--navy);border-top:1px solid rgba(201,168,76,0.2);padding:60px 40px 30px; }
+  .footer-grid { max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:40px; }
+  .footer-logo { font-family:'Cinzel Decorative',serif;font-size:16px;color:var(--gold);margin-bottom:16px; }
+  .footer-brand p { font-size:14px;color:var(--gray);line-height:1.7; }
+  .footer-col h4 { font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:20px; }
+  .footer-col a { display:block;font-size:14px;color:var(--gray);text-decoration:none;margin-bottom:10px;transition:color 0.2s;cursor:pointer; }
+  .footer-col a:hover { color:var(--gold); }
+  .footer-bottom { max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(201,168,76,0.1);font-size:12px;color:var(--gray); }
+  .admin-link { color:rgba(201,168,76,0.4);cursor:pointer;transition:color 0.2s;background:transparent;border:none;font-size:12px;font-family:'Lato',sans-serif; }
+  .admin-link:hover { color:var(--gold); }
+
+  /* ADMIN PANEL */
+  #admin-panel { display:none;position:fixed;inset:0;z-index:200;background:rgba(8,16,32,0.99);overflow-y:auto; }
+  .admin-wrap { max-width:1100px;margin:0 auto;padding:40px 20px; }
+  .admin-header { display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid rgba(201,168,76,0.3); }
+  .admin-header h2 { font-family:'Cinzel Decorative',serif;font-size:22px;color:var(--gold); }
+  .close-admin { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gray);background:transparent;border:1px solid rgba(201,168,76,0.3);padding:10px 20px;border-radius:4px;cursor:pointer;text-transform:uppercase; }
+  .admin-stats-row { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px; }
+  .astat { background:var(--navy-mid);border:1px solid rgba(201,168,76,0.2);padding:18px;border-radius:4px;text-align:center; }
+  .astat .n { font-family:'Cinzel Decorative',serif;font-size:26px;color:var(--gold); }
+  .astat .l { font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:var(--gray);text-transform:uppercase;margin-top:4px; }
+  .admin-tabs { display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap; }
+  .atab { font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;padding:9px 16px;border:1px solid rgba(201,168,76,0.3);background:transparent;color:var(--gray);cursor:pointer;border-radius:4px;text-transform:uppercase;transition:all 0.2s; }
+  .atab.active { background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700; }
+  .atc { display:none; }
+  .atc.active { display:block; }
+  .asec { background:var(--navy-mid);border:1px solid rgba(201,168,76,0.2);padding:26px;border-radius:4px;margin-bottom:18px; }
+  .asec h3 { font-family:'Cinzel',serif;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:18px;text-transform:uppercase;border-bottom:1px solid rgba(201,168,76,0.2);padding-bottom:12px; }
+  .af2 { display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+  .afg { margin-bottom:14px; }
+  .afg label { display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:7px; }
+  .afg input,.afg textarea,.afg select { width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:10px 13px;border-radius:4px;font-family:'Lato',sans-serif;font-size:14px;outline:none;transition:border 0.2s; }
+  .afg input:focus,.afg textarea:focus,.afg select:focus { border-color:var(--gold); }
+  .afg textarea { min-height:75px;resize:vertical; }
+  .afg select option { background:var(--navy-mid); }
+  .sbtn { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;background:var(--gold);color:var(--navy);padding:12px 26px;border:none;border-radius:2px;cursor:pointer;text-transform:uppercase;font-weight:700;transition:all 0.2s;margin-top:4px; }
+  .sbtn:hover { background:var(--gold-light); }
+  .sbtn.sec { background:transparent;color:var(--gold);border:1px solid var(--gold); }
+  .sbtn.sec:hover { background:rgba(201,168,76,0.1); }
+  .ri { background:var(--navy);border:1px solid rgba(201,168,76,0.15);padding:14px;border-radius:4px;margin-bottom:10px;position:relative;padding-right:40px; }
+  .ri .rx { position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--gray);cursor:pointer;font-size:16px; }
+  .ri .rx:hover { color:#e74c3c; }
+  .add-btn { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);background:transparent;border:1px dashed rgba(201,168,76,0.4);padding:9px 18px;border-radius:4px;cursor:pointer;text-transform:uppercase;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;margin-top:6px; }
+  .add-btn:hover { background:rgba(201,168,76,0.06);border-color:var(--gold); }
+  .upload-area { border:2px dashed rgba(201,168,76,0.4);border-radius:8px;padding:28px;text-align:center;cursor:pointer;transition:all 0.3s;position:relative; }
+  .upload-area:hover { border-color:var(--gold);background:rgba(201,168,76,0.04); }
+  .upload-area input[type=file] { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+  .logo-prev { max-height:70px;max-width:180px;object-fit:contain;display:none;margin:0 auto 10px;border-radius:4px; }
+  .msg-item { background:var(--navy);border:1px solid rgba(201,168,76,0.15);padding:14px 18px;border-radius:4px;margin-bottom:8px;cursor:pointer;transition:border 0.2s; }
+  .msg-item:hover { border-color:var(--gold); }
+  .msg-from { font-family:'Cinzel',serif;font-size:12px;color:var(--gold);margin-bottom:3px; }
+  .msg-subj { font-size:14px;color:var(--white);margin-bottom:3px; }
+  .msg-prev { font-size:12px;color:var(--gray); }
+  .nbadge { display:inline-block;background:var(--gold);color:var(--navy);font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700;margin-left:7px; }
+
+  /* MODALS */
+  .modal { display:none;position:fixed;inset:0;z-index:300;background:rgba(10,22,40,0.95);align-items:center;justify-content:center; }
+  .modal.open { display:flex; }
+  .modal-box { background:var(--navy-mid);border:1px solid rgba(201,168,76,0.3);border-radius:4px;padding:38px;width:100%;max-width:460px;position:relative;animation:mIn 0.3s ease-out;max-height:90vh;overflow-y:auto; }
+  @keyframes mIn { from{opacity:0;transform:scale(0.95)} to{opacity:1;transform:scale(1)} }
+  .mcl { position:absolute;top:14px;right:14px;background:transparent;border:none;color:var(--gray);font-size:20px;cursor:pointer; }
+  .mcl:hover { color:var(--gold); }
+  .mtitle { font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold);margin-bottom:6px; }
+  .msub { font-size:13px;color:var(--gray);margin-bottom:24px; }
+  .mtabs { display:flex;gap:8px;margin-bottom:22px; }
+  .mtab { flex:1;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;padding:10px;border:1px solid rgba(201,168,76,0.3);background:transparent;color:var(--gray);cursor:pointer;border-radius:2px;text-transform:uppercase;transition:all 0.2s; }
+  .mtab.active { background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700; }
+  .mf { display:none; }
+  .mf.active { display:block; }
+  .smsg { display:none;text-align:center;padding:20px 0; }
+  .smsg .si { font-size:46px;margin-bottom:12px; }
+  .smsg p { font-family:'Cinzel',serif;font-size:14px;color:var(--gold); }
+
+  .profile-pic-upload { border:1px dashed rgba(201,168,76,0.4);border-radius:8px;padding:16px;text-align:center;cursor:pointer;transition:all 0.3s;background:rgba(255,255,255,0.02); }
+  .profile-pic-upload:hover { border-color:var(--gold);background:rgba(201,168,76,0.04); }
+  .pic-preview-wrap { display:flex;flex-direction:column;align-items:center;gap:6px; }
+  .pic-placeholder { display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0; }
+  .role-sel { background:var(--navy);border:1px solid rgba(201,168,76,0.3);color:var(--text);padding:7px 12px;border-radius:4px;font-family:'Lato',sans-serif;font-size:12px;outline:none;cursor:pointer;transition:border 0.2s;min-width:180px;-webkit-appearance:none; }
+  .role-sel:focus,.role-sel:hover { border-color:var(--gold); }
+  .role-sel option { background:var(--navy-mid); }
+  #toast { position:fixed;bottom:28px;right:28px;z-index:500;background:var(--navy-mid);border:1px solid var(--gold);border-left:4px solid var(--gold);padding:14px 22px;border-radius:4px;font-family:'Cinzel',serif;font-size:12px;color:var(--gold);letter-spacing:1px;transform:translateY(100px);opacity:0;transition:all 0.4s;max-width:320px; }
+  #toast.show { transform:translateY(0);opacity:1; }
+
+  .social-tab { font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;padding:10px 20px;border:1px solid rgba(201,168,76,0.3);background:transparent;color:var(--gray);cursor:pointer;border-radius:4px;text-transform:uppercase;transition:all 0.2s;display:inline-flex;align-items:center; }
+  .social-tab:hover { border-color:var(--gold);color:var(--gold); }
+  .social-tab.active { background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700; }
+  .social-card { background:var(--navy);border:1px solid rgba(201,168,76,0.2);border-radius:8px;overflow:hidden;transition:all 0.3s;cursor:pointer; }
+  .social-card:hover { border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.3); }
+  .social-card-media { aspect-ratio:1;background:var(--navy-light);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative; }
+  .social-card-media img { width:100%;height:100%;object-fit:cover; }
+  .social-card-media video { width:100%;height:100%;object-fit:cover; }
+  .social-card-media .play-icon { position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);transition:opacity 0.2s; }
+  .social-card:hover .play-icon { opacity:0.7; }
+  .social-card-body { padding:16px; }
+  .social-card-platform { display:flex;align-items:center;gap:6px;margin-bottom:8px; }
+  .social-card-platform .plat-badge { font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;border-radius:10px;font-weight:700; }
+  .plat-ig { background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white; }
+  .plat-tt { background:#000;color:white;border:1px solid #69C9D0; }
+  .social-card-caption { font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; }
+  .social-card-meta { display:flex;justify-content:space-between;font-size:11px;color:rgba(122,139,168,0.6); }
+  .social-card-likes { color:var(--gold); }
+  .bible-book-item { padding:8px 16px;font-size:13px;color:var(--gray);cursor:pointer;transition:all 0.2s;border-left:3px solid transparent; }
+  .bible-book-item:hover { color:var(--gold);background:rgba(201,168,76,0.05); }
+  .bible-book-item.active { color:var(--gold);background:rgba(201,168,76,0.08);border-left-color:var(--gold);font-weight:700; }
+  @media (max-width:900px) {
+    section { padding:60px 20px; }
+    #topbar { padding:0 20px; }
+    nav { display:none; }
+    .about-grid,.pastor-grid,.community-grid,.contact-grid,.footer-grid { grid-template-columns:1fr;gap:36px; }
+    .gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .gallery-item:nth-child(1) { grid-column:span 1; }
+    .admin-stats-row,.af2,.form-row { grid-template-columns:1fr 1fr; }
+    .about-image-stack { height:300px; }
+  }
+  @media (max-width:500px) {
+    .admin-stats-row,.af2,.form-row { grid-template-columns:1fr; }
+  }
+
+  /* ── LANGUAGE PICKER SPLASH ── */
+  #lang-splash {
+    position:fixed;inset:0;z-index:9998;
+    background:radial-gradient(ellipse at 30% 50%,#1E3A6E 0%,#0A1628 70%);
+    display:flex;align-items:center;justify-content:center;
+    animation:splashFade 0.6s ease-out;
+  }
+  #lang-splash.hiding { animation:splashOut 0.5s ease-in forwards; }
+  @keyframes splashFade { from{opacity:0} to{opacity:1} }
+  @keyframes splashOut { from{opacity:1;transform:scale(1)} to{opacity:0;transform:scale(1.04)} }
+  .lang-splash-inner {
+    text-align:center;padding:40px 30px;max-width:520px;width:100%;
+    animation:splashUp 0.7s ease-out;
+  }
+  @keyframes splashUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .lang-cross {
+    width:50px;height:50px;position:relative;margin:0 auto 24px;
+  }
+  .lang-cross::before,.lang-cross::after {
+    content:'';position:absolute;background:var(--gold);border-radius:4px;
+  }
+  .lang-cross::before { width:10px;height:50px;left:20px;top:0; }
+  .lang-cross::after { width:50px;height:10px;left:0;top:16px; }
+  .lang-splash-title {
+    font-family:'Great Vibes',cursive;font-size:clamp(40px,9vw,72px);
+    color:var(--gold);line-height:1.05;margin-bottom:6px;
+    text-shadow:0 0 40px rgba(201,168,76,0.4);
+  }
+  .lang-splash-sub {
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:6px;
+    color:var(--white);text-transform:uppercase;opacity:0.7;margin-bottom:36px;
+  }
+  .lang-prompt {
+    font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:20px;opacity:0.8;
+  }
+  .lang-options {
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    margin-bottom:20px;
+  }
+  .lang-btn {
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:1px;
+    border:1px solid rgba(201,168,76,0.35);background:rgba(201,168,76,0.06);
+    color:var(--text);padding:18px 12px;border-radius:6px;cursor:pointer;
+    transition:all 0.25s;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .lang-btn:hover { border-color:var(--gold);background:rgba(201,168,76,0.14);transform:translateY(-3px); }
+  .lang-btn.selected { border-color:var(--gold);background:rgba(201,168,76,0.2);box-shadow:0 0 20px rgba(201,168,76,0.2); }
+  .lang-btn .lbflag { font-size:28px; }
+  .lang-btn .lbname { font-size:13px;color:var(--white);font-weight:700; }
+  .lang-btn .lbnative { font-size:10px;color:var(--gray);margin-top:2px; }
+  .lang-confirm-btn {
+    font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;
+    background:var(--gold);color:var(--navy);border:none;
+    padding:14px 40px;border-radius:2px;cursor:pointer;
+    text-transform:uppercase;font-weight:700;
+    transition:all 0.3s;opacity:0.4;pointer-events:none;
+    box-shadow:0 6px 20px rgba(201,168,76,0.25);
+  }
+  .lang-confirm-btn.ready { opacity:1;pointer-events:all; }
+  .lang-confirm-btn.ready:hover { background:var(--gold-light);transform:translateY(-2px); }
+  .lang-footer-note {
+    font-size:11px;color:var(--gray);margin-top:14px;font-style:italic;
+  }
+
+  /* ── LANGUAGE SWITCHER (in nav) ── */
+  #lang-toggle-btn {
+    font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;
+    color:var(--gold);border:1px solid rgba(201,168,76,0.35);
+    background:transparent;padding:7px 14px;border-radius:4px;
+    cursor:pointer;text-transform:uppercase;transition:all 0.2s;
+    display:flex;align-items:center;gap:6px;
+  }
+  #lang-toggle-btn:hover { background:rgba(201,168,76,0.1); }
+  #lang-dropdown {
+    display:none;position:fixed;top:70px;right:160px;z-index:200;
+    background:var(--navy-mid);border:1px solid rgba(201,168,76,0.3);
+    border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    min-width:160px;
+  }
+  #lang-dropdown.open { display:block;animation:mIn 0.2s ease-out; }
+  .lang-opt {
+    display:flex;align-items:center;gap:10px;padding:12px 16px;
+    cursor:pointer;font-family:'Cinzel',serif;font-size:11px;
+    letter-spacing:1px;color:var(--gray);text-transform:uppercase;
+    transition:all 0.15s;border-bottom:1px solid rgba(255,255,255,0.04);
+  }
+  .lang-opt:last-child { border-bottom:none; }
+  .lang-opt:hover,.lang-opt.active { background:rgba(201,168,76,0.1);color:var(--gold); }
+  .lang-opt .lo-flag { font-size:16px; }
+</style>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+
+  // ── YOUR FIREBASE CONFIG ── (replace with your actual config from Firebase Console)
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const storage = getStorage(app);
+
+  // Make available globally
+  window.fbAuth = auth;
+  window.fbDb = db;
+  window.fbStorage = storage;
+  window.fbFns = {
+    createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,
+    onAuthStateChanged, updateProfile,
+    collection, addDoc, getDocs, deleteDoc, doc, onSnapshot,
+    query, orderBy, serverTimestamp, setDoc, getDoc, updateDoc,
+    ref, uploadBytes, getDownloadURL, deleteObject
+  };
+
+  // ── Auth state listener ────────────────────────────────────────────────
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      window.currentUser = user;
+      window.bibleLoggedIn = true;
+      // Fetch member profile from Firestore
+      const snap = await getDoc(doc(db, 'members', user.uid));
+      if (snap.exists()) {
+        window.currentMemberProfile = snap.data();
+        window.currentMemberRole = snap.data().role || 'Church Member';
+        // Update admin lead pastor display
+        const lpEl = document.getElementById('lead-pastor-name');
+        if (lpEl && snap.data().role === '⭐ Lead Pastor') lpEl.textContent = snap.data().displayName || user.displayName || user.email;
+      }
+      showLoggedInState(user);
+      // Restore user's preferred language from Firestore profile
+      if (window.currentMemberProfile && window.currentMemberProfile.preferredLang) {
+        const ul = window.currentMemberProfile.preferredLang;
+        if (['en','lg','sw'].includes(ul)) {
+          const splash = document.getElementById('lang-splash');
+          if (splash) splash.style.display = 'none';
+          if (typeof applyLanguage === 'function') applyLanguage(ul);
+        }
+      }
+    } else {
+      window.currentUser = null;
+      window.bibleLoggedIn = false;
+      window.currentMemberProfile = null;
+      showLoggedOutState();
+    }
+  });
+
+  // ── Real-time listeners ────────────────────────────────────────────────
+  // Announcements
+  onSnapshot(query(collection(db, 'announcements'), orderBy('timestamp', 'desc')), (snap) => {
+    window.announcements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (typeof renderAnnouncements === 'function') renderAnnouncements();
+    if (typeof renderAdminAnnouncements === 'function') renderAdminAnnouncements();
+  });
+
+  // Social posts
+  onSnapshot(query(collection(db, 'socialPosts'), orderBy('timestamp', 'desc')), (snap) => {
+    window.socialPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (typeof renderSocialFeed === 'function') renderSocialFeed();
+    if (typeof renderSocialAdminList === 'function') renderSocialAdminList();
+  });
+
+  // Community threads
+  onSnapshot(query(collection(db, 'threads'), orderBy('timestamp', 'desc')), (snap) => {
+    window.communityThreads = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (typeof renderCommunityThreads === 'function') renderCommunityThreads();
+  });
+
+  // Visitor count
+  const visitorRef = doc(db, 'stats', 'visitors');
+  getDoc(visitorRef).then(snap => {
+    let count = snap.exists() ? (snap.data().count || 0) : 0;
+    count++;
+    setDoc(visitorRef, { count }, { merge: true });
+    const el = document.getElementById('visitor-count');
+    const adEl = document.getElementById('av');
+    if (el) el.textContent = count.toLocaleString() + ' people have visited this site';
+    if (adEl) adEl.textContent = count.toLocaleString();
+  });
+
+  // Members count for admin
+  getDocs(collection(db, 'members')).then(snap => {
+    const adm = document.getElementById('am-count');
+    if (adm) adm.textContent = snap.size;
+  });
+
+  // Expose Firebase functions to global scope for use in existing JS
+  window.FB_READY = true;
+  document.dispatchEvent(new Event('firebase-ready'));
+</script>
+</head>
+<body>
+
+<div id="lang-splash">
+  <div class="lang-splash-inner">
+    <div class="lang-cross"></div>
+    <div class="lang-splash-title">Divine Harvesters</div>
+    <div class="lang-splash-sub">Christian Ministries</div>
+    <div class="lang-prompt">Choose your language / Londa Olulimi / Chagua Lugha</div>
+    <div class="lang-options">
+      <button class="lang-btn" onclick="selectSplashLang('en',this)">
+        <span class="lbflag">🇬🇧</span>
+        <span class="lbname">English</span>
+        <span class="lbnative">English</span>
+      </button>
+      <button class="lang-btn" onclick="selectSplashLang('lg',this)">
+        <span class="lbflag">🇺🇬</span>
+        <span class="lbname">Luganda</span>
+        <span class="lbnative">Oluganda</span>
+      </button>
+      <button class="lang-btn" onclick="selectSplashLang('sw',this)">
+        <span class="lbflag">🌍</span>
+        <span class="lbname">Swahili</span>
+        <span class="lbnative">Kiswahili</span>
+      </button>
+    </div>
+    <button class="lang-confirm-btn" id="lang-confirm-btn" onclick="confirmSplashLang()">Continue ✦</button>
+    <div class="lang-footer-note">You can change this anytime from the navigation bar</div>
+  </div>
+</div>
+<div id="lang-dropdown">
+  <div class="lang-opt active" data-lang="en" onclick="setLanguage('en')"><span class="lo-flag">🇬🇧</span> English</div>
+  <div class="lang-opt" data-lang="lg" onclick="setLanguage('lg')"><span class="lo-flag">🇺🇬</span> Luganda</div>
+  <div class="lang-opt" data-lang="sw" onclick="setLanguage('sw')"><span class="lo-flag">🌍</span> Swahili</div>
+</div>
+
+<div id="preloader"><div class="cross-anim"></div></div>
+
+<header id="topbar">
+  <a class="logo-wrap" href="#">
+    <img id="logo-img-display" src="" alt="Divine Harvesters Christian Ministries Logo" style="height:56px;width:auto;object-fit:contain;display:block;">
+    <div class="logo-cross" id="logo-cross-default" style="display:none;"></div>
+    <div class="logo-text" style="display:none;">Divine Harvesters<span>Christian Ministries</span></div>
+  </a>
+  <nav>
+    <a href="#about" data-i18n="nav.about">About</a>
+    <a href="#pastor" data-i18n="nav.pastor">Pastor</a>
+    <a href="#schedule" data-i18n="nav.services">Services</a>
+    <a href="#programmes" data-i18n="nav.programmes">Programmes</a>
+    <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+    <a href="#branches" data-i18n="nav.branches">Branches</a>
+    <a href="#community" data-i18n="nav.community">Community</a>
+    <a href="#announcements" data-i18n="nav.notices">Notices</a>
+    <a href="#social-feed" data-i18n="nav.social">Social</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
+    <a href="#" data-i18n="nav.bible" onclick="openBible();return false;" style="color:var(--gold);border:1px solid rgba(201,168,76,0.4);border-radius:4px;padding:6px 12px;">📖 Bible</a>
+  </nav>
+  <button id="lang-toggle-btn" onclick="toggleLangDropdown()" title="Change Language">
+    <span id="lang-flag-display">🇬🇧</span>
+    <span id="lang-label-display">EN</span>
+  </button>
+  <div class="nav-btns">
+    <button class="btn-login" data-i18n="nav.signin" onclick="openModal('login')">Sign In</button>
+    <button class="btn-join" data-i18n="nav.join" onclick="openModal('register')">Join Us</button>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero.badge">✦ Welcome to Our House of Worship ✦</div>
+    <div class="hero-church-name">
+      <div class="hero-name-script">Divine<br>Harvesters</div>
+      <div class="hero-name-sub">CHRISTIAN MINISTRIES</div>
+    </div>
+    <p class="hero-sub" id="hero-tagline">Harvesting Souls for the Kingdom</p>
+    <p class="hero-verse" data-i18n="hero.verse">"The harvest is plentiful, but the workers are few. Ask the Lord of the harvest, therefore, to send out workers into his harvest field." — Luke 10:2</p>
+    <div class="hero-ctas">
+      <button class="cta-primary" data-i18n="hero.cta1" onclick="document.getElementById('schedule').scrollIntoView({behavior:'smooth'})">Join a Service</button>
+      <button class="cta-secondary" data-i18n="hero.cta2" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+    <div class="visitor-counter">
+      <div class="visitor-dot"></div>
+      <span id="visitor-count">Loading...</span>
+    </div>
+  </div>
+  <div class="scroll-hint" data-i18n="hero.scroll">Scroll</div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-stack">
+      <div class="about-img-main">⛪</div>
+      <div class="about-img-accent">
+        <div class="big-num" id="years-display">25+</div>
+        <div class="big-label">Years of<br>Ministry</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" data-i18n="about.label">Who We Are</div>
+      <h2 class="section-title" data-i18n="about.title">A Community Built on Faith</h2>
+      <div class="section-divider"></div>
+      <p class="section-desc" id="about-p1">Divine Harvesters Christian Ministries is a vibrant, Spirit-filled church committed to spreading the Gospel of Jesus Christ, nurturing believers, and impacting our community with love, truth, and compassion.</p>
+      <p class="section-desc" id="about-p2" style="margin-top:16px">We believe every soul is precious and every life can be transformed by the power of God's word. Our doors are open to all — whether you're searching, returning, or rooted in faith.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="stat-num" id="s-members">500+</div><div class="stat-label" data-i18n="about.stat_members">Members</div></div>
+        <div class="stat"><div class="stat-num" id="s-branches">6</div><div class="stat-label" data-i18n="about.stat_branches">Branches</div></div>
+        <div class="stat"><div class="stat-num" id="s-min">50+</div><div class="stat-label" data-i18n="about.stat_min">Ministries</div></div>
+        <div class="stat"><div class="stat-num" id="s-souls">1K+</div><div class="stat-label" data-i18n="about.stat_souls">Souls Won</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pastor">
+  <div class="pastor-grid">
+    <div>
+      <div class="pastor-photo">
+        <span style="font-size:80px;opacity:0.1">✝</span>
+        <div class="pastor-photo-tag">
+          <div class="name" id="pastor-name-el">Pastor [Name]</div>
+          <div class="ptitle" id="pastor-title-el">Senior Pastor &amp; Founder</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label" data-i18n="pastor.label">Our Leader</div>
+      <h2 class="section-title">Meet Our Pastor</h2>
+      <div class="section-divider"></div>
+      <span class="pastor-quote">"</span>
+      <p class="pastor-bio" id="pastor-bio1-el">Our beloved Senior Pastor has dedicated over two decades to building the Kingdom of God. Through passionate preaching, prophetic ministry, and a heart for the lost, the Lord has used his life to birth a movement that continues to grow.</p>
+      <p class="pastor-bio" id="pastor-bio2-el">A man of prayer, vision, and unwavering faith, he leads Divine Harvesters with the love of a shepherd and the boldness of an apostle.</p>
+      <button class="contact-pastor-btn" onclick="openModal('pastor')">✉ <span data-i18n="pastor.contact">Contact the Pastor</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="text-align:center">
+      <div class="section-label" data-i18n="sched.label">Come Worship With Us</div>
+      <h2 class="section-title" data-i18n="sched.title">Service Schedule</h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="schedule-grid" id="schedule-grid"></div>
+  </div>
+</section>
+
+<section id="programmes">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label" data-i18n="prog.label">What We Offer</div>
+    <h2 class="section-title" data-i18n="prog.title">Church Programmes</h2>
+    <div class="section-divider"></div>
+    <div class="prog-grid" id="prog-grid"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="gallery-wrap">
+    <div class="section-label" data-i18n="gallery.label">Our Memories</div>
+    <h2 class="section-title" data-i18n="gallery.title">Media Gallery</h2>
+    <div class="section-divider center"></div>
+    <div class="gallery-tabs">
+      <button class="gtab active" onclick="gTab(this)" data-i18n="gallery.photos">Photos</button>
+      <button class="gtab" onclick="gTab(this)" data-i18n="gallery.videos">Videos</button>
+      <button class="gtab" onclick="gTab(this)" data-i18n="gallery.events">Events</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid">
+      <div class="gallery-item" style="opacity:0.25;">🎉<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+      <div class="gallery-item" style="opacity:0.25;">⛪<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+      <div class="gallery-item" style="opacity:0.25;">🙌<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+      <div class="gallery-item" style="opacity:0.25;">🎵<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+      <div class="gallery-item" style="opacity:0.25;">✝<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+      <div class="gallery-item" style="opacity:0.25;">🕊<div class="hover-overlay"><span>More Coming Soon</span></div></div>
+    </div>
+    <div style="text-align:center">
+      <button id="upload-btn" onclick="openAdmin();switchATab('media')">+ Upload Media</button>
+    </div>
+  </div>
+</section>
+
+<section id="branches">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label" data-i18n="branch.label">We're Growing</div>
+    <h2 class="section-title" data-i18n="branch.title">Our Church Branches</h2>
+    <div class="section-divider"></div>
+    <div class="branches-grid" id="branches-grid"></div>
+  </div>
+</section>
+
+<section id="community">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label" data-i18n="comm.label">Members Only</div>
+    <h2 class="section-title" data-i18n="comm.title">The Fellowship Hub</h2>
+    <div class="section-divider"></div>
+    <div class="community-grid">
+      <div>
+        <p class="section-desc" style="margin-bottom:24px">Registered members can share scriptures, start conversations, post short sermons, and grow together in faith — all in a safe, moderated space.</p>
+        <div class="thread-preview">
+          <div class="thread-header"><span>🔒 Member Threads</span><span style="font-size:11px;color:var(--gray)">Sign in to participate</span></div>
+          <div class="thread-item"><div class="t-author">✦ Member Preview</div><div class="t-content">"I will bless the Lord at all times; His praise shall continually be in my mouth." — Psalm 34:1</div><div class="t-meta">Shared a verse · 2 hours ago · 12 reactions</div></div>
+          <div class="thread-item"><div class="t-author">✦ Member Preview</div><div class="t-content">A short devotion on walking in faith when the road is uncertain...</div><div class="t-meta">Posted a devotion · Yesterday · 8 comments</div></div>
+          <div class="thread-item" style="text-align:center;padding:24px"><div style="font-family:'Cinzel',serif;font-size:12px;color:var(--gray)">Sign in or create a profile to see all threads</div><button onclick="openModal('login')" style="margin-top:12px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:10px 24px;border-radius:2px;cursor:pointer;text-transform:uppercase;">Sign In</button></div>
+        </div>
+      </div>
+      <div class="community-cta-box">
+        <div class="cta-icon">🤝</div>
+        <h3 data-i18n="comm.join_title">Join the Fellowship</h3>
+        <p data-i18n="comm.join_desc">Create your free profile to access the members community — share verses, start conversations, and connect with fellow believers.</p>
+        <ul class="features-list">
+          <li>Share Bible verses &amp; devotions</li>
+          <li>Start and join conversation threads</li>
+          <li>Connect with church members</li>
+          <li>Receive church announcements</li>
+          <li>Access members-only content</li>
+        </ul>
+        <button class="btn-join" data-i18n="comm.create_btn" style="width:100%;padding:14px" onclick="openModal('register')">Create Your Profile</button>
+        <p style="font-size:12px;color:var(--gray);margin-top:12px"><span data-i18n="comm.signin_txt">Already a member?</span> <span onclick="openModal('login')" style="color:var(--gold);cursor:pointer" data-i18n="comm.signin_lnk">Sign in here</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="social-feed" style="background:var(--navy-mid);padding:90px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label" data-i18n="social.label">Follow Our Journey</div>
+    <h2 class="section-title" data-i18n="social.title">Social Media Feed</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc" data-i18n="social.desc" style="margin-bottom:40px;">Stay connected with our latest posts from Instagram and TikTok — all in one place, without leaving the website.</p>
+
+    
+    <div style="display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;">
+      <button class="social-tab active" onclick="switchSocialTab(this,'all')" data-tab="all">All Posts</button>
+      <button class="social-tab" onclick="switchSocialTab(this,'instagram')" data-tab="instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </button>
+      <button class="social-tab" onclick="switchSocialTab(this,'tiktok')" data-tab="tiktok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>
+        TikTok
+      </button>
+    </div>
+
+    
+    <div id="social-feed-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;"></div>
+
+    
+    <div id="social-empty" style="text-align:center;padding:60px 20px;display:none;">
+      <div style="font-size:48px;margin-bottom:16px">📱</div>
+      <p style="font-family:'Cinzel',serif;font-size:13px;color:var(--gray);letter-spacing:2px;">No posts yet for this platform.</p>
+    </div>
+
+    
+    <div id="social-connect-banner" style="text-align:center;padding:50px 20px;display:none;">
+      <div style="font-size:48px;margin-bottom:16px">🔗</div>
+      <div style="font-family:'Cinzel Decorative',serif;font-size:20px;color:var(--gold);margin-bottom:12px;">Connect Your Socials</div>
+      <p style="font-size:14px;color:var(--gray);max-width:480px;margin:0 auto 24px;line-height:1.8;">The admin has not yet linked any social media accounts. Once linked, posts from Instagram and TikTok will appear here automatically.</p>
+    </div>
+  </div>
+</section>
+
+<section id="announcements" style="background:var(--navy);">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label" data-i18n="ann.label">Stay Informed</div>
+    <h2 class="section-title" data-i18n="ann.title">Sunday Notices & Announcements</h2>
+    <div class="section-divider"></div>
+    <div id="announcements-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px;">
+      
+    </div>
+    <div id="no-announcements" style="text-align:center;padding:60px 20px;display:none">
+      <div style="font-size:48px;margin-bottom:16px">📋</div>
+      <p style="font-family:'Cinzel',serif;font-size:14px;color:var(--gray);letter-spacing:2px">No announcements yet. Check back soon.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-label" data-i18n="contact.label">Get In Touch</div>
+    <h2 class="section-title" data-i18n="contact.title">Contact Us</h2>
+    <div class="section-divider"></div>
+    <div class="contact-grid">
+      <div>
+        <h3 class="ci-h3">We'd love to hear from you</h3>
+        <div class="contact-item"><div class="ci-icon">📍</div><div><div class="ci-label">Location</div><div class="ci-val" id="c-address">Update address in admin panel</div></div></div>
+        <div class="contact-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val" id="c-phone">Update phone in admin panel</div></div></div>
+        <div class="contact-item"><div class="ci-icon">✉</div><div><div class="ci-label">Email</div><div class="ci-val" id="c-email">Update email in admin panel</div></div></div>
+        <div class="contact-item"><div class="ci-icon">🕐</div><div><div class="ci-label">Office Hours</div><div class="ci-val" id="c-hours">Mon – Fri: 9:00 AM – 5:00 PM</div></div></div>
+      </div>
+      <div class="contact-form-wrap">
+        <div class="form-title" data-i18n="contact.form_title">Send Us a Message</div>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" id="fn" placeholder="Full Name"></div>
+          <div class="form-group"><label>Email</label><input type="email" id="fe" placeholder="your@email.com"></div>
+        </div>
+        <div class="form-group"><label>Message To</label><select id="ft"><option value="">Select recipient</option><option value="pastor">The Pastor</option><option value="admin">The Administrator</option><option value="general">General Inquiry</option></select></div>
+        <div class="form-group"><label>Subject</label><input type="text" id="fs" placeholder="What is this regarding?"></div>
+        <div class="form-group"><label>Your Message</label><textarea id="fb" placeholder="Write your message here..."></textarea></div>
+        <button class="form-submit" data-i18n="contact.send" onclick="sendMsg()">Send Message ✦</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Great Vibes',cursive;font-size:32px;color:var(--gold);margin-bottom:6px;line-height:1.1;">Divine Harvesters</div>
+    <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:var(--gold-light);text-transform:uppercase;margin-bottom:16px;">Christian Ministries</div>
+      <p data-i18n="footer.tagline">A community of faith, love, and harvest. Serving God and serving people. All are welcome here.</p>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="#about">About Us</a><a href="#pastor">Our Pastor</a><a href="#schedule">Service Times</a><a href="#branches">Branches</a></div>
+    <div class="footer-col"><h4>Community</h4><a href="#gallery">Photo Gallery</a><a href="#community">Fellowship Hub</a><a onclick="openModal('register')">Create Profile</a><a onclick="openModal('login')">Member Login</a></div>
+    <div class="footer-col"><h4>Connect</h4><a href="#contact">Contact Us</a><a id="fb-link" href="#">Facebook</a><a id="yt-link" href="#">YouTube</a><a href="#contact">WhatsApp</a></div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.rights">© 2025 Divine Harvesters Christian Ministries. All rights reserved.</span>
+    <button class="admin-link" onclick="openAdminLogin()">⚙ Admin Access</button>
+  </div>
+</footer>
+
+<div class="modal" id="auth-modal">
+  <div class="modal-box">
+    <button class="mcl" onclick="closeModal('auth-modal')">✕</button>
+    <div class="mtitle">Welcome</div>
+    <p class="msub">Access the Divine Harvesters fellowship community</p>
+    <div class="mtabs">
+      <button class="mtab active" id="tl" onclick="authTab('login')">Sign In</button>
+      <button class="mtab" id="tr" onclick="authTab('register')">Create Profile</button>
+    </div>
+    <div class="mf active" id="fl">
+      <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••"></div>
+      <div style="text-align:right;margin-top:-10px;margin-bottom:14px"><span onclick="forgotPassword()" style="font-size:12px;color:var(--gold);cursor:pointer;font-family:'Cinzel',serif;letter-spacing:1px;">Forgot password?</span></div>
+      <button class="form-submit" onclick="doLogin()">Sign In ✦</button>
+    </div>
+    <div class="mf" id="fr">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="reg-fname" placeholder="First"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Last"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="reg-pass" placeholder="Min. 6 characters"></div>
+      <div class="form-group"><label>Branch</label><select id="reg-branch"><option>Main Branch</option></select></div>
+      <div class="form-group"><label>Your Role / Position in Church</label>
+        <select id="reg-role">
+          <option value="">— Select your role —</option>
+          <optgroup label="Worship & Ministry">
+            <option value="Choir Member">🎵 Choir Member</option>
+            <option value="Worship Leader">🎤 Worship Leader</option>
+            <option value="Musician / Machinist">🎹 Musician / Machinist</option>
+            <option value="Interpreter">🗣 Interpreter</option>
+          </optgroup>
+          <optgroup label="Church Service">
+            <option value="Usher">🤝 Usher</option>
+            <option value="Elder">✝ Elder</option>
+            <option value="Pastor">🙏 Pastor</option>
+          </optgroup>
+          <optgroup label="General">
+            <option value="Church Member">⛪ Church Member</option>
+            <option value="Visitor">👋 Visitor</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Profile Picture <span style="color:var(--gray);font-size:10px;letter-spacing:0">(optional)</span></label>
+        <div class="profile-pic-upload" onclick="document.getElementById('reg-pic').click()">
+          <input type="file" id="reg-pic" accept="image/*" style="display:none" onchange="previewProfilePic(event)">
+          <div class="pic-preview-wrap">
+            <div class="pic-placeholder" id="pic-placeholder">
+              <span style="font-size:28px">👤</span>
+              <span style="font-family:'Cinzel',serif;font-size:11px;color:var(--gray);letter-spacing:1px;margin-top:6px">Click to upload photo</span>
+            </div>
+            <img id="pic-preview" src="" alt="Profile" style="display:none;width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);">
+          </div>
+          <span id="pic-change-hint" style="display:none;font-size:11px;color:var(--gold);font-family:'Cinzel',serif;letter-spacing:1px;margin-top:8px;cursor:pointer">Click to change photo</span>
+        </div>
+      </div>
+      <button class="form-submit" onclick="doRegister()">Create My Profile ✦</button>
+    </div>
+    <div class="smsg" id="auth-ok"><div class="si">✝</div><p id="auth-ok-msg">Welcome to the family!</p></div>
+  </div>
+</div>
+
+<div class="modal" id="pastor-modal">
+  <div class="modal-box">
+    <button class="mcl" onclick="closeModal('pastor-modal')">✕</button>
+    <div class="mtitle">Contact the Pastor</div>
+    <p class="msub">Send a personal message to our Senior Pastor</p>
+    <div id="pm-form">
+      <div class="form-group"><label>Your Name</label><input type="text" id="pm-n" placeholder="Full Name"></div>
+      <div class="form-group"><label>Email</label><input type="email" id="pm-e" placeholder="your@email.com"></div>
+      <div class="form-group"><label>Subject</label><input type="text" id="pm-s" placeholder="Prayer request, counseling..."></div>
+      <div class="form-group"><label>Message</label><textarea id="pm-b" placeholder="Your message..."></textarea></div>
+      <button class="form-submit" onclick="doPastorMsg()">Send Message ✦</button>
+    </div>
+    <div class="smsg" id="pm-ok"><div class="si">🙏</div><p>Your message has been sent. The Pastor will respond soon.</p></div>
+  </div>
+</div>
+
+<div class="modal" id="admin-login-modal">
+  <div class="modal-box">
+    <button class="mcl" onclick="closeModal('admin-login-modal')">✕</button>
+    <div class="mtitle">Admin Access</div>
+    <p class="msub">Restricted to the website administrator only</p>
+    <div class="form-group"><label>Admin Password</label><input type="password" id="ap" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+    <button class="form-submit" onclick="doAdminLogin()">Access Dashboard ✦</button>
+  </div>
+</div>
+
+<div id="admin-panel">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <h2>⚙ Admin Dashboard</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button onclick="switchATab('announce');setTimeout(()=>{closeAdmin();openModal('announce-modal')},100)" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;color:var(--navy);background:var(--gold);border:none;padding:10px 18px;border-radius:4px;cursor:pointer;text-transform:uppercase;font-weight:700;">📢 Post Announcement</button>
+        <button onclick="openModal('setup-modal')" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:10px 18px;border-radius:4px;cursor:pointer;text-transform:uppercase;">🔥 Firebase Setup</button>
+        <button class="close-admin" onclick="closeAdmin()">✕ Close</button>
+      </div>
+    </div>
+    <div class="admin-stats-row">
+      <div class="astat"><div class="n" id="av">1,247</div><div class="l">Total Visitors</div></div>
+      <div class="astat"><div class="n">84</div><div class="l">Members</div></div>
+      <div class="astat"><div class="n" id="am">12</div><div class="l">New Messages</div></div>
+      <div class="astat"><div class="n" id="ab">4</div><div class="l">Branches</div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="atab active" onclick="switchATab('logo')">🖼 Logo</button>
+      <button class="atab" onclick="switchATab('church')">⛪ Church Info</button>
+      <button class="atab" onclick="switchATab('pastor')">👤 Pastor</button>
+      <button class="atab" onclick="switchATab('schedule')">📅 Schedule</button>
+      <button class="atab" onclick="switchATab('programmes')">📋 Programmes</button>
+      <button class="atab" onclick="switchATab('branches')">📍 Branches</button>
+      <button class="atab" onclick="switchATab('contact')">📞 Contact</button>
+      <button class="atab" onclick="switchATab('media')">📸 Media</button>
+      <button class="atab" onclick="switchATab('messages')">✉ Messages</button>
+      <button class="atab" onclick="switchATab('members')">👥 Members</button>
+      <button class="atab" onclick="switchATab('announce')">📢 Announcements</button>
+      <button class="atab" onclick="switchATab('social')">📱 Social Media</button>
+    </div>
+
+    
+    <div class="atc active" id="atc-logo">
+      <div class="asec">
+        <h3>🖼 Church Logo</h3>
+        <p style="font-size:14px;color:var(--gray);margin-bottom:18px">Upload your church logo. It will replace the default cross icon in the navigation bar.</p>
+        <div class="upload-area" onclick="document.getElementById('logo-file').click()">
+          <input type="file" id="logo-file" accept="image/*" onchange="onLogoUpload(event)" style="display:none">
+          <img class="logo-prev" id="logo-prev-img">
+          <div id="logo-up-txt">
+            <div style="font-size:34px;margin-bottom:8px">🖼</div>
+            <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:5px">Click to Upload Logo</div>
+            <div style="font-size:12px;color:var(--gray)">PNG, JPG, SVG · Transparent PNG recommended</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="sbtn" onclick="applyLogo()">✦ Apply to Website</button>
+          <button class="sbtn sec" onclick="removeLogo()">Remove Logo</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-church">
+      <div class="asec">
+        <h3>⛪ Church Details &amp; Statistics</h3>
+        <div class="af2">
+          <div class="afg"><label>Years of Ministry</label><input id="a-years" value="25+"></div>
+          <div class="afg"><label>Total Members</label><input id="a-members" value="500+"></div>
+          <div class="afg"><label>Number of Branches</label><input id="a-branchnum" value="6"></div>
+          <div class="afg"><label>Active Ministries</label><input id="a-ministries" value="50+"></div>
+          <div class="afg"><label>Souls Won</label><input id="a-souls" value="1K+"></div>
+          <div class="afg"><label>Church Tagline</label><input id="a-tagline" value="Harvesting Souls for the Kingdom"></div>
+        </div>
+        <div class="afg"><label>About Paragraph 1</label><textarea id="a-about1">Divine Harvesters Christian Ministries is a vibrant, Spirit-filled church committed to spreading the Gospel of Jesus Christ, nurturing believers, and impacting our community with love, truth, and compassion.</textarea></div>
+        <div class="afg"><label>About Paragraph 2</label><textarea id="a-about2">We believe every soul is precious and every life can be transformed by the power of God's word. Our doors are open to all — whether you're searching, returning, or rooted in faith.</textarea></div>
+        <button class="sbtn" onclick="saveChurch()">✦ Save Church Info</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-pastor">
+      <div class="asec">
+        <h3>👤 Pastor Information</h3>
+        <!-- Pastor Photo Upload -->
+        <div class="afg">
+          <label>Pastor Photo</label>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div style="width:90px;height:110px;border-radius:4px;overflow:hidden;border:2px solid rgba(201,168,76,0.3);background:var(--navy-mid);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;" id="pastor-photo-preview">✝</div>
+            <div>
+              <div class="upload-area" onclick="document.getElementById('pastor-photo-file').click()" style="padding:14px 20px;display:inline-flex;align-items:center;gap:10px;">
+                <input type="file" id="pastor-photo-file" accept="image/*" style="display:none" onchange="handlePastorPhotoUpload(event)">
+                <span style="font-size:18px">📷</span>
+                <span style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;">Upload Pastor Photo</span>
+              </div>
+              <div style="font-size:11px;color:var(--gray);margin-top:6px;">JPG or PNG · Full quality preserved</div>
+            </div>
+          </div>
+        </div>
+        <div class="af2">
+          <div class="afg"><label>Pastor's Full Name</label><input id="a-pname" placeholder="e.g. Pastor John Smith"></div>
+          <div class="afg"><label>Title / Role</label><input id="a-ptitle" value="Senior Pastor &amp; Founder"></div>
+        </div>
+        <div class="afg"><label>Bio Paragraph 1</label><textarea id="a-pbio1">Our beloved Senior Pastor has dedicated over two decades to building the Kingdom of God. Through passionate preaching, prophetic ministry, and a heart for the lost, the Lord has used his life to birth a movement that continues to grow.</textarea></div>
+        <div class="afg"><label>Bio Paragraph 2</label><textarea id="a-pbio2">A man of prayer, vision, and unwavering faith, he leads Divine Harvesters with the love of a shepherd and the boldness of an apostle.</textarea></div>
+        <button class="sbtn" onclick="savePastor()">✦ Save Pastor Info</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-schedule">
+      <div class="asec">
+        <h3>📅 Service Schedule</h3>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:18px">Add, edit or remove service times shown on the website.</p>
+        <div id="sched-items"></div>
+        <button class="add-btn" onclick="addSched()">+ Add Service</button>
+        <br><br><button class="sbtn" onclick="saveSched()">✦ Save Schedule</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-programmes">
+      <div class="asec">
+        <h3>📋 Church Programmes</h3>
+        <div id="prog-items"></div>
+        <button class="add-btn" onclick="addProg()">+ Add Programme</button>
+        <br><br><button class="sbtn" onclick="saveProgs()">✦ Save Programmes</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-branches">
+      <div class="asec">
+        <h3>📍 Church Branches</h3>
+        <div id="branch-items"></div>
+        <button class="add-btn" onclick="addBranch()">+ Add Branch</button>
+        <br><br><button class="sbtn" onclick="saveBranches()">✦ Save Branches</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-contact">
+      <div class="asec">
+        <h3>📞 Contact Details</h3>
+        <div class="afg"><label>Physical Address</label><textarea id="a-addr" placeholder="Full church address">Update address in admin panel</textarea></div>
+        <div class="af2">
+          <div class="afg"><label>Phone Number</label><input id="a-phone" placeholder="+256 ..."></div>
+          <div class="afg"><label>Email Address</label><input id="a-email" placeholder="info@church.org"></div>
+        </div>
+        <div class="afg"><label>Office Hours</label><input id="a-hours" value="Mon – Fri: 9:00 AM – 5:00 PM"></div>
+        <div class="af2">
+          <div class="afg"><label>Facebook URL</label><input id="a-fb" type="url" placeholder="https://facebook.com/..."></div>
+          <div class="afg"><label>YouTube URL</label><input id="a-yt" type="url" placeholder="https://youtube.com/..."></div>
+        </div>
+        <button class="sbtn" onclick="saveContact()">✦ Save Contact Info</button>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-media">
+      <div class="asec">
+        <h3>📸 Gallery Media Manager</h3>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:18px">Upload photos and videos from church activities. They appear in the public gallery at full quality.</p>
+        <div class="upload-area" onclick="document.getElementById('media-file').click()">
+          <input type="file" id="media-file" accept="image/*,video/*" multiple style="display:none" onchange="onMediaUpload(event)">
+          <div style="font-size:34px;margin-bottom:8px">📸</div>
+          <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gold);margin-bottom:5px">Click to Upload Photos / Videos</div>
+          <div style="font-size:12px;color:var(--gray)">Multiple files · JPG, PNG, MP4, MOV · Full quality</div>
+        </div>
+        <div id="media-queue" style="margin-top:16px;"></div>
+        <div id="media-gallery-admin" style="margin-top:20px;"></div>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-messages">
+      <div class="asec">
+        <h3>✉ Inbox</h3>
+        <div id="inbox">
+          <div class="msg-item"><div class="msg-from">Sarah Nakato <span class="nbadge">New</span></div><div class="msg-subj">Prayer Request — To: Pastor</div><div class="msg-prev">Please pray for my family during this difficult time...</div></div>
+          <div class="msg-item"><div class="msg-from">James Okello <span class="nbadge">New</span></div><div class="msg-subj">Inquiry about Sunday Service — To: Admin</div><div class="msg-prev">I would like to know the exact location of the church...</div></div>
+          <div class="msg-item"><div class="msg-from">Grace Tumusiime</div><div class="msg-subj">Baptism Enquiry — To: Pastor</div><div class="msg-prev">I would like to be baptised and would like to know the process...</div></div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="atc" id="atc-members">
+      <div class="asec">
+        <h3>👥 Member Management</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px">
+          <div style="background:var(--navy);padding:14px;border-radius:4px;text-align:center;border:1px solid rgba(201,168,76,0.15)"><div style="font-family:'Cinzel Decorative',serif;font-size:24px;color:var(--gold)">84</div><div style="font-family:'Cinzel',serif;font-size:9px;color:var(--gray);letter-spacing:2px;text-transform:uppercase">Total Members</div></div>
+          <div style="background:var(--navy);padding:14px;border-radius:4px;text-align:center;border:1px solid rgba(201,168,76,0.15)"><div style="font-family:'Cinzel Decorative',serif;font-size:24px;color:var(--gold)">12</div><div style="font-family:'Cinzel',serif;font-size:9px;color:var(--gray);letter-spacing:2px;text-transform:uppercase">New This Month</div></div>
+          <div style="background:var(--navy);padding:14px;border-radius:4px;text-align:center;border:1px solid rgba(201,168,76,0.15)"><div style="font-family:'Cinzel Decorative',serif;font-size:24px;color:var(--gold)">47</div><div style="font-family:'Cinzel',serif;font-size:9px;color:var(--gray);letter-spacing:2px;text-transform:uppercase">Active Today</div></div>
+        </div>
+        <div style="margin-bottom:14px;padding:12px 16px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);border-radius:4px;">
+          <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">⭐ Lead Pastor Assignment</div>
+          <p style="font-size:13px;color:var(--gray);margin-bottom:8px">Use the role dropdown next to any member to assign <strong style="color:var(--gold)">⭐ Lead Pastor</strong>. Only you as admin can set this role.</p>
+          <div style="font-size:13px;color:var(--gray)">Currently assigned: <span id="lead-pastor-name" style="color:var(--gold);font-family:'Cinzel',serif;font-weight:700">Not yet assigned</span></div>
+        </div>
+        <div id="members-list">
+          <div class="msg-item" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div><div class="msg-from">Grace Tumusiime</div><div class="msg-subj">Main Branch · <span class="member-role-label">Choir Member</span> · Joined Jan 2025</div><div class="msg-prev">3 threads · 12 posts · Active member</div></div>
+            <select class="role-sel" data-member="Grace Tumusiime" onchange="assignRole(this)">
+              <option>Choir Member</option><option>Worship Leader</option><option>Musician / Machinist</option><option>Interpreter</option><option>Usher</option><option>Elder</option><option>Pastor</option><option>Church Member</option><option>Visitor</option><option>⭐ Lead Pastor</option>
+            </select>
+          </div>
+          <div class="msg-item" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div><div class="msg-from">James Okello</div><div class="msg-subj">North Branch · <span class="member-role-label">Usher</span> · Joined Feb 2025</div><div class="msg-prev">1 thread · 4 posts</div></div>
+            <select class="role-sel" data-member="James Okello" onchange="assignRole(this)">
+              <option>Usher</option><option>Choir Member</option><option>Worship Leader</option><option>Musician / Machinist</option><option>Interpreter</option><option>Elder</option><option>Pastor</option><option>Church Member</option><option>Visitor</option><option>⭐ Lead Pastor</option>
+            </select>
+          </div>
+          <div class="msg-item" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+            <div><div class="msg-from">Sarah Nakato</div><div class="msg-subj">Main Branch · <span class="member-role-label">Pastor</span> · Joined Mar 2025</div><div class="msg-prev">5 threads · 21 posts · Very active</div></div>
+            <select class="role-sel" data-member="Sarah Nakato" onchange="assignRole(this)">
+              <option>Pastor</option><option>Choir Member</option><option>Worship Leader</option><option>Musician / Machinist</option><option>Interpreter</option><option>Usher</option><option>Elder</option><option>Church Member</option><option>Visitor</option><option>⭐ Lead Pastor</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  
+  <div class="atc" id="atc-announce">
+    <div class="asec">
+      <h3>📢 Announcements & Notices</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:18px">Post Sunday rosters, event notices and general announcements that appear on the website for everyone to see.</p>
+      <button class="sbtn" onclick="closeAdmin();openModal('announce-modal')" style="margin-bottom:20px;">+ Post New Announcement</button>
+      <div id="admin-announce-list">
+        <p style="font-size:13px;color:var(--gray)">No announcements posted yet.</p>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="atc" id="atc-social">
+    <div class="asec">
+      <h3>📱 Social Media Posts</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:6px">Upload your original photos and videos directly from your device. They display at <strong style="color:var(--gold)">full quality</strong> — no compression, no degradation.</p>
+
+      
+      <div style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:14px 16px;margin-bottom:22px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:22px">✦</span>
+        <div style="font-size:13px;color:var(--text);line-height:1.6;">Upload the <strong style="color:var(--gold)">same original file</strong> you posted on Instagram or TikTok. The website shows it in full resolution — exactly as you intended.</div>
+      </div>
+
+      
+      <div class="upload-area" onclick="document.getElementById('social-file-input').click()" style="margin-bottom:20px;">
+        <input type="file" id="social-file-input" accept="image/*,video/*" multiple style="display:none" onchange="handleSocialUpload(event)">
+        <div style="font-size:36px;margin-bottom:10px">📸</div>
+        <div style="font-family:'Cinzel',serif;font-size:14px;color:var(--gold);margin-bottom:6px">Click to Upload Photos & Videos</div>
+        <div style="font-size:12px;color:var(--gray)">JPG · PNG · MP4 · MOV · Multiple files supported</div>
+      </div>
+
+      
+      <div id="social-upload-queue"></div>
+
+      
+      <div id="social-admin-list" style="margin-top:24px;"></div>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<div id="bible-modal" style="display:none;position:fixed;inset:0;z-index:400;background:var(--navy);overflow:hidden;flex-direction:column;">
+  <div style="background:var(--navy-mid);border-bottom:1px solid rgba(201,168,76,0.3);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:18px;color:var(--gold);">📖 Holy Bible</div>
+      <select id="bible-book" onchange="loadChapter()" style="background:var(--navy);border:1px solid rgba(201,168,76,0.3);color:var(--text);padding:8px 12px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;max-width:180px;"></select>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;">Chapter</label>
+        <select id="bible-chapter" onchange="loadChapter()" style="background:var(--navy);border:1px solid rgba(201,168,76,0.3);color:var(--text);padding:8px 12px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;width:80px;"></select>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button onclick="prevChapter()" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:7px 14px;border-radius:4px;cursor:pointer;font-size:13px;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='transparent'">← Prev</button>
+        <button onclick="nextChapter()" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--gold);padding:7px 14px;border-radius:4px;cursor:pointer;font-size:13px;transition:all 0.2s;" onmouseover="this.style.background='rgba(201,168,76,0.1)'" onmouseout="this.style.background='transparent'">Next →</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <input id="bible-search" type="text" placeholder="Search scripture..." onkeydown="if(event.key==='Enter')bibleSearch()" style="background:var(--navy);border:1px solid rgba(201,168,76,0.3);color:var(--text);padding:8px 14px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;width:200px;">
+      <button onclick="bibleSearch()" style="background:var(--gold);border:none;color:var(--navy);padding:8px 16px;border-radius:4px;cursor:pointer;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Search</button>
+      <button onclick="closeBible()" style="background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--gray);padding:8px 16px;border-radius:4px;cursor:pointer;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;">✕ Close</button>
+    </div>
+  </div>
+  <div style="display:flex;height:calc(100vh - 70px);overflow:hidden;">
+    
+    <div style="width:200px;flex-shrink:0;background:var(--navy-mid);border-right:1px solid rgba(201,168,76,0.15);overflow-y:auto;padding:12px 0;" id="bible-sidebar">
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;padding:8px 16px 4px;">Old Testament</div>
+      <div id="ot-list"></div>
+      <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;padding:12px 16px 4px;border-top:1px solid rgba(201,168,76,0.1);margin-top:8px;">New Testament</div>
+      <div id="nt-list"></div>
+    </div>
+    
+    <div style="flex:1;overflow-y:auto;padding:40px;max-width:800px;margin:0 auto;" id="bible-content">
+      <div style="text-align:center;padding:60px 20px;">
+        <div style="font-size:48px;margin-bottom:16px;">📖</div>
+        <p style="font-family:'Cinzel',serif;font-size:14px;color:var(--gray);letter-spacing:2px;">Select a book and chapter to begin reading</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="announce-modal">
+  <div class="modal-box" style="max-width:560px;">
+    <button class="mcl" onclick="closeModal('announce-modal')">✕</button>
+    <div class="mtitle">📢 New Announcement</div>
+    <p class="msub">Post a notice visible to all website visitors</p>
+    <div class="form-group"><label>Announcement Title</label><input type="text" id="an-title" placeholder="e.g. This Sunday's Service Roster"></div>
+    <div class="form-group"><label>Category</label>
+      <select id="an-cat">
+        <option value="Service Roster">📋 Service Roster</option>
+        <option value="Preaching">🎤 Preaching</option>
+        <option value="Special Event">🎉 Special Event</option>
+        <option value="Prayer">🙏 Prayer Notice</option>
+        <option value="General">📌 General Notice</option>
+      </select>
+    </div>
+    <div id="roster-fields">
+      <div style="background:rgba(201,168,76,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:16px;margin-bottom:16px;">
+        <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Service Roles</div>
+        <div class="form-row">
+          <div class="form-group"><label>Preacher</label><input type="text" id="an-preacher" placeholder="Name of preacher"></div>
+          <div class="form-group"><label>Interpreter</label><input type="text" id="an-interpreter" placeholder="Name of interpreter"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Worship Leader</label><input type="text" id="an-worship" placeholder="Name"></div>
+          <div class="form-group"><label>Usher In Charge</label><input type="text" id="an-usher" placeholder="Name"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Machinist / Musician</label><input type="text" id="an-musician" placeholder="Name"></div>
+          <div class="form-group"><label>Choir Leader</label><input type="text" id="an-choir" placeholder="Name"></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group"><label>Additional Message <span style="color:var(--gray);font-size:10px">(optional)</span></label><textarea id="an-msg" placeholder="Any extra details or announcements..."></textarea></div>
+    <div class="form-group"><label>Date</label><input type="date" id="an-date"></div>
+    <button class="form-submit" onclick="postAnnouncement()">📢 Post Announcement ✦</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const D = {
+  years:'25+', members:'500+', branches_count:'6', ministries:'50+', souls:'1K+',
+  tagline:'Harvesting Souls for the Kingdom',
+  about1:'Divine Harvesters Christian Ministries is a vibrant, Spirit-filled church committed to spreading the Gospel of Jesus Christ, nurturing believers, and impacting our community with love, truth, and compassion.',
+  about2:"We believe every soul is precious and every life can be transformed by the power of God's word. Our doors are open to all — whether you're searching, returning, or rooted in faith.",
+  pastorName:'Pastor [Name]', pastorTitle:'Senior Pastor & Founder',
+  pastorBio1:"Our beloved Senior Pastor has dedicated over two decades to building the Kingdom of God. Through passionate preaching, prophetic ministry, and a heart for the lost, the Lord has used his life to birth a movement that continues to grow.",
+  pastorBio2:"A man of prayer, vision, and unwavering faith, he leads Divine Harvesters with the love of a shepherd and the boldness of an apostle.",
+  address:'Update address in admin panel', phone:'Update phone in admin panel',
+  email:'Update email in admin panel', hours:'Mon – Fri: 9:00 AM – 5:00 PM',
+  schedule:[
+    {day:'Every Sunday',name:'Sunday Worship Service',time:'9:00 AM – 12:00 PM',icon:'🙏'},
+    {day:'Every Wednesday',name:'Midweek Bible Study',time:'5:30 PM – 7:30 PM',icon:'📖'},
+    {day:'Every Friday',name:'Prayer & Fasting Night',time:'10:00 PM – 12:00 AM',icon:'🔥'},
+    {day:'Every Sunday',name:"Children's Church",time:'9:30 AM – 11:30 AM',icon:'👶'}
+  ],
+  programmes:[
+    {icon:'🎵',name:'Worship Ministry',desc:'A team dedicated to ushering in the presence of God through music and praise.'},
+    {icon:'📖',name:'Bible School',desc:'Weekly classes for in-depth study of the scriptures for all ages.'},
+    {icon:'🤝',name:'Outreach & Evangelism',desc:'Taking the Gospel to the streets, hospitals, prisons and beyond.'},
+    {icon:'👨‍👩‍👧',name:"Women's Fellowship",desc:'A safe space for women to grow spiritually, emotionally and socially.'},
+    {icon:'💪',name:"Men's Ministry",desc:'Building men of God — in faith, family, and leadership.'},
+    {icon:'🧒',name:'Youth Ministry',desc:'Empowering the next generation with purpose, truth, and community.'}
+  ],
+  branches:[
+    {name:'Main Branch',location:'[Your City] — Headquarters',pastor:'Pastor [Name] — Senior Pastor',icon:'🏠'},
+    {name:'North Branch',location:'[North Location]',pastor:'Pastor [Branch Pastor]',icon:'📍'},
+    {name:'East Branch',location:'[East Location]',pastor:'Pastor [Branch Pastor]',icon:'📍'},
+    {name:'South Branch',location:'[South Location]',pastor:'Pastor [Branch Pastor]',icon:'📍'}
+  ],
+  logo: null
+};
+
+const PASS = 'elfelicity@444';
+
+// RENDER
+function render() {
+  setText('hero-tagline', D.tagline);
+  setText('years-display', D.years);
+  setText('about-p1', D.about1);
+  setText('about-p2', D.about2);
+  setText('s-members', D.members);
+  setText('s-branches', D.branches_count);
+  setText('s-min', D.ministries);
+  setText('s-souls', D.souls);
+  setText('pastor-name-el', D.pastorName);
+  setText('pastor-title-el', D.pastorTitle);
+  setText('pastor-bio1-el', D.pastorBio1);
+  setText('pastor-bio2-el', D.pastorBio2);
+  setText('c-address', D.address);
+  setText('c-phone', D.phone);
+  setText('c-email', D.email);
+  setText('c-hours', D.hours);
+  renderSched(); renderProgs(); renderBranches(); updateBranchSel();
+}
+function setText(id, v) { const el = document.getElementById(id); if(el) el.textContent = v; }
+
+function renderSched() {
+  document.getElementById('schedule-grid').innerHTML = D.schedule.map(s =>
+    `<div class="schedule-card"><div class="sicon">${s.icon}</div><div class="sday">${s.day}</div><div class="sname">${s.name}</div><div class="stime">${s.time}</div></div>`
+  ).join('');
+}
+function renderProgs() {
+  document.getElementById('prog-grid').innerHTML = D.programmes.map(p =>
+    `<div class="prog-card"><div class="prog-icon">${p.icon}</div><div class="prog-name">${p.name}</div><div class="prog-desc">${p.desc}</div></div>`
+  ).join('');
+}
+function renderBranches() {
+  document.getElementById('branches-grid').innerHTML = D.branches.map(b =>
+    `<div class="branch-card"><div class="branch-marker">${b.icon}</div><div class="branch-name">${b.name}</div><div class="branch-loc">📍 ${b.location}</div><div class="branch-pastor-txt">${b.pastor}</div></div>`
+  ).join('');
+  document.getElementById('ab').textContent = D.branches.length;
+}
+function updateBranchSel() {
+  document.getElementById('reg-branch').innerHTML = D.branches.map(b => `<option>${b.name}</option>`).join('');
+}
+
+// ADMIN TABS
+const tabKeys = ['logo','church','pastor','schedule','programmes','branches','contact','media','messages','members','announce','social'];
+function switchATab(key) {
+  document.querySelectorAll('.atab').forEach((t,i) => t.classList.toggle('active', tabKeys[i]===key));
+  document.querySelectorAll('.atc').forEach(t => t.classList.remove('active'));
+  document.getElementById('atc-'+key).classList.add('active');
+  if(key==='schedule') renderSchedAdmin();
+  if(key==='programmes') renderProgAdmin();
+  if(key==='branches') renderBranchAdmin();
+  if(key==='church') fillChurchForm();
+  if(key==='pastor') fillPastorForm();
+  if(key==='contact') fillContactForm();
+}
+function fillChurchForm() {
+  ['years','members','branchnum','ministries','souls','tagline'].forEach(k => {
+    const map = {years:'years',members:'members',branchnum:'branches_count',ministries:'ministries',souls:'souls',tagline:'tagline'};
+    const el = document.getElementById('a-'+k); if(el) el.value = D[map[k]];
+  });
+  document.getElementById('a-about1').value = D.about1;
+  document.getElementById('a-about2').value = D.about2;
+}
+function fillPastorForm() {
+  document.getElementById('a-pname').value = D.pastorName;
+  document.getElementById('a-ptitle').value = D.pastorTitle;
+  document.getElementById('a-pbio1').value = D.pastorBio1;
+  document.getElementById('a-pbio2').value = D.pastorBio2;
+}
+function fillContactForm() {
+  document.getElementById('a-addr').value = D.address;
+  document.getElementById('a-phone').value = D.phone;
+  document.getElementById('a-email').value = D.email;
+  document.getElementById('a-hours').value = D.hours;
+}
+
+// SAVE FUNCTIONS
+function saveChurch() {
+  D.years = v('a-years'); D.members = v('a-members'); D.branches_count = v('a-branchnum');
+  D.ministries = v('a-ministries'); D.souls = v('a-souls'); D.tagline = v('a-tagline');
+  D.about1 = v('a-about1'); D.about2 = v('a-about2');
+  render(); toast('✦ Church info updated!');
+}
+function handlePastorPhotoUpload(e) {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    D.pastorPhoto = ev.target.result;
+    // Update preview in admin
+    const prev = document.getElementById('pastor-photo-preview');
+    if(prev) prev.innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;">`;
+    // Update the live pastor section
+    const pastorPhotoEl = document.querySelector('.pastor-photo');
+    if(pastorPhotoEl) {
+      const existImg = pastorPhotoEl.querySelector('img.pastor-real-photo');
+      if(existImg) existImg.remove();
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.className = 'pastor-real-photo';
+      img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:4px;';
+      pastorPhotoEl.insertBefore(img, pastorPhotoEl.firstChild);
+    }
+    toast('✦ Pastor photo updated!');
+  };
+  reader.readAsDataURL(file);
+}
+function savePastor() {
+  D.pastorName = v('a-pname'); D.pastorTitle = v('a-ptitle');
+  D.pastorBio1 = v('a-pbio1'); D.pastorBio2 = v('a-pbio2');
+  render(); toast('✦ Pastor info updated!');
+}
+function saveContact() {
+  D.address = v('a-addr'); D.phone = v('a-phone');
+  D.email = v('a-email'); D.hours = v('a-hours');
+  const fb = v('a-fb'); const yt = v('a-yt');
+  if(fb) document.getElementById('fb-link').href = fb;
+  if(yt) document.getElementById('yt-link').href = yt;
+  render(); toast('✦ Contact details updated!');
+}
+function v(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+// SCHEDULE ADMIN
+function renderSchedAdmin() {
+  document.getElementById('sched-items').innerHTML = D.schedule.map((s,i) =>
+    `<div class="ri"><button class="rx" onclick="rmSched(${i})">✕</button>
+    <div class="af2">
+      <div class="afg"><label>Day / Frequency</label><input id="sd-${i}" value="${s.day}"></div>
+      <div class="afg"><label>Service Name</label><input id="sn-${i}" value="${s.name}"></div>
+      <div class="afg"><label>Time</label><input id="st-${i}" value="${s.time}"></div>
+      <div class="afg"><label>Icon (emoji)</label><input id="si-${i}" value="${s.icon}" style="font-size:20px"></div>
+    </div></div>`
+  ).join('');
+}
+function addSched() { D.schedule.push({day:'New Day',name:'New Service',time:'00:00 AM',icon:'✝'}); renderSchedAdmin(); }
+function rmSched(i) { D.schedule.splice(i,1); renderSchedAdmin(); }
+function saveSched() {
+  D.schedule = D.schedule.map((_,i) => ({day:v(`sd-${i}`),name:v(`sn-${i}`),time:v(`st-${i}`),icon:v(`si-${i}`)}));
+  renderSched(); toast('✦ Schedule updated!');
+}
+
+// PROGRAMMES ADMIN
+function renderProgAdmin() {
+  document.getElementById('prog-items').innerHTML = D.programmes.map((p,i) =>
+    `<div class="ri"><button class="rx" onclick="rmProg(${i})">✕</button>
+    <div class="af2">
+      <div class="afg"><label>Icon</label><input id="pi-${i}" value="${p.icon}" style="font-size:20px"></div>
+      <div class="afg"><label>Name</label><input id="pn-${i}" value="${p.name}"></div>
+    </div>
+    <div class="afg"><label>Description</label><textarea id="pd-${i}">${p.desc}</textarea></div></div>`
+  ).join('');
+}
+function addProg() { D.programmes.push({icon:'✦',name:'New Programme',desc:'Description.'}); renderProgAdmin(); }
+function rmProg(i) { D.programmes.splice(i,1); renderProgAdmin(); }
+function saveProgs() {
+  D.programmes = D.programmes.map((_,i) => ({icon:v(`pi-${i}`),name:v(`pn-${i}`),desc:v(`pd-${i}`)}));
+  renderProgs(); toast('✦ Programmes updated!');
+}
+
+// BRANCHES ADMIN
+function renderBranchAdmin() {
+  document.getElementById('branch-items').innerHTML = D.branches.map((b,i) =>
+    `<div class="ri"><button class="rx" onclick="rmBranch(${i})">✕</button>
+    <div class="af2">
+      <div class="afg"><label>Branch Name</label><input id="bn-${i}" value="${b.name||''}"></div>
+      <div class="afg"><label>Icon (emoji)</label><input id="bi-${i}" value="${b.icon||'📍'}" style="font-size:20px"></div>
+      <div class="afg"><label>Physical Location / Address</label><input id="bl-${i}" value="${b.location||''}"></div>
+      <div class="afg"><label>Branch Pastor</label><input id="bp-${i}" value="${b.pastor||''}"></div>
+      <div class="afg"><label>Google Maps Link <span style="color:var(--gray);font-size:10px">(optional)</span></label><input id="bm-${i}" value="${b.mapUrl||''}" placeholder="https://maps.google.com/?q=..."></div>
+      <div class="afg"><label>Contact / WhatsApp Number</label><input id="bph-${i}" value="${b.phone||''}" placeholder="+256 ..."></div>
+    </div>
+    <div class="afg" style="margin-top:4px;">
+      <label>Branch Photo <span style="color:var(--gray);font-size:10px">(optional)</span></label>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div id="bphoto-prev-${i}" style="width:70px;height:50px;border-radius:4px;overflow:hidden;border:1px solid rgba(201,168,76,0.2);background:var(--navy-mid);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">
+          ${b.photo ? `<img src="${b.photo}" style="width:100%;height:100%;object-fit:cover;">` : b.icon||'📍'}
+        </div>
+        <label style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;cursor:pointer;border:1px dashed rgba(201,168,76,0.4);padding:8px 14px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='rgba(201,168,76,0.4)'">
+          📷 Upload Photo
+          <input type="file" accept="image/*" style="display:none" onchange="handleBranchPhoto(event,${i})">
+        </label>
+      </div>
+    </div>
+    </div>`
+  ).join('');
+}
+function addBranch() { D.branches.push({name:'New Branch',location:'[Location]',pastor:'Pastor [Name]',icon:'📍'}); renderBranchAdmin(); }
+function rmBranch(i) { D.branches.splice(i,1); renderBranchAdmin(); }
+function handleBranchPhoto(e, idx) {
+  const file = e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    D.branches[idx].photo = ev.target.result;
+    const prev = document.getElementById(`bphoto-prev-${idx}`);
+    if(prev) prev.innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;">`;
+    toast(`✦ Branch photo updated!`);
+  };
+  reader.readAsDataURL(file);
+}
+function saveBranches() {
+  D.branches = D.branches.map((b,i) => ({
+    name: v(`bn-${i}`), location: v(`bl-${i}`),
+    pastor: v(`bp-${i}`), icon: v(`bi-${i}`),
+    mapUrl: v(`bm-${i}`), phone: v(`bph-${i}`),
+    photo: b.photo || null
+  }));
+  renderBranches(); updateBranchSel(); toast('✦ Branches updated!');
+}
+
+// LOGO
+let logoData = null;
+function onLogoUpload(e) {
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    logoData = ev.target.result;
+    const img = document.getElementById('logo-prev-img');
+    img.src = logoData; img.style.display = 'block';
+    document.getElementById('logo-up-txt').style.display = 'none';
+    toast('Logo loaded — click Apply to publish');
+  };
+  r.readAsDataURL(file);
+}
+function applyLogo() {
+  if(!logoData) { toast('Please upload a logo image first'); return; }
+  const img = document.getElementById('logo-img-display');
+  img.src = logoData; img.style.display = 'block';
+  img.style.height = '56px'; img.style.width = 'auto';
+  document.getElementById('logo-cross-default').style.display = 'none';
+  toast('✦ New logo applied to website!');
+}
+function removeLogo() {
+  logoData = null;
+  // Restore the original DHCM logo (embedded)
+  const img = document.getElementById('logo-img-display');
+  // Just clear the override — the src already has the original logo
+  document.getElementById('logo-prev-img').style.display = 'none';
+  document.getElementById('logo-up-txt').style.display = 'block';
+  toast('Logo reset to original Divine Harvesters logo.');
+}
+
+// MEDIA UPLOAD
+let galleryItems = [];
+
+function onMediaUpload(e) {
+  const files = Array.from(e.target.files);
+  const queue = document.getElementById('media-queue');
+  files.forEach((file, idx) => {
+    const uid = 'gal_' + Date.now() + '_' + idx;
+    const isVideo = file.type.startsWith('video/');
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      const card = document.createElement('div');
+      card.id = 'gq_' + uid;
+      card.style.cssText = 'background:var(--navy);border:1px solid rgba(201,168,76,0.2);border-radius:6px;padding:14px;margin-bottom:12px;display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:start;';
+      card.innerHTML = `
+        <div style="aspect-ratio:1;border-radius:4px;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;">
+          ${isVideo ? `<video src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;" muted></video>` : `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;">`}
+        </div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">${isVideo?'🎬 Video':'📸 Photo'} · ${(file.size/1024/1024).toFixed(1)}MB</div>
+          <div class="afg" style="margin-bottom:8px"><label>Category</label>
+            <select id="gcat_${uid}" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:8px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;">
+              <option value="photos">Photos</option><option value="videos">Videos</option><option value="events">Events</option>
+            </select>
+          </div>
+          <div class="afg" style="margin-bottom:8px"><label>Caption (optional)</label>
+            <input id="gcap_${uid}" placeholder="Describe this moment..." style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:8px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;">
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button onclick="publishToGallery('${uid}')" data-url="${uid}" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;background:var(--gold);color:var(--navy);border:none;padding:9px 18px;border-radius:4px;cursor:pointer;text-transform:uppercase;font-weight:700;">✦ Add to Gallery</button>
+            <button onclick="document.getElementById('gq_${uid}').remove()" style="background:transparent;border:1px solid rgba(231,76,60,0.3);color:#e74c3c;padding:9px 14px;border-radius:4px;cursor:pointer;font-size:12px;">Remove</button>
+          </div>
+        </div>`;
+      card.dataset.filedata = dataUrl;
+      card.dataset.isvideo = isVideo;
+      queue.appendChild(card);
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = '';
+  toast(`✦ ${files.length} file(s) ready — add captions and publish!`);
+}
+
+function publishToGallery(uid) {
+  const card = document.getElementById('gq_' + uid);
+  if(!card) return;
+  const dataUrl = card.dataset.filedata;
+  const isVideo = card.dataset.isvideo === 'true';
+  const category = document.getElementById('gcat_' + uid).value;
+  const caption = document.getElementById('gcap_' + uid).value.trim();
+
+  galleryItems.unshift({ id: uid, dataUrl, isVideo, category, caption, date: new Date().toLocaleDateString() });
+  card.remove();
+  renderGalleryAdmin();
+  renderPublicGallery('photos'); // refresh public gallery
+  toast('✦ Added to gallery at full quality!');
+}
+
+function renderGalleryAdmin() {
+  const el = document.getElementById('media-gallery-admin');
+  if(!el || galleryItems.length === 0) return;
+  el.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Published (${galleryItems.length})</div>` +
+    `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">` +
+    galleryItems.map(item => `
+      <div style="position:relative;border-radius:4px;overflow:hidden;aspect-ratio:1;border:1px solid rgba(201,168,76,0.2);">
+        ${item.isVideo ? `<video src="${item.dataUrl}" style="width:100%;height:100%;object-fit:cover;" muted></video>` : `<img src="${item.dataUrl}" style="width:100%;height:100%;object-fit:cover;">`}
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);opacity:0;transition:opacity 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0">
+          <button onclick="removeGalleryItem('${item.id}')" style="background:#e74c3c;border:none;color:white;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:11px;">Delete</button>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,0.7);padding:4px 6px;font-size:10px;color:var(--text);">${item.category}</div>
+      </div>`).join('') + `</div>`;
+}
+
+function removeGalleryItem(id) {
+  galleryItems = galleryItems.filter(i => i.id !== id);
+  renderGalleryAdmin();
+  renderPublicGallery(window._currentGalleryTab || 'photos');
+  toast('Gallery item removed.');
+}
+
+window._currentGalleryTab = 'photos';
+
+function renderPublicGallery(tab) {
+  window._currentGalleryTab = tab;
+  if(galleryItems.length === 0) return; // keep placeholders
+  const filtered = tab === 'photos' ? galleryItems.filter(i=>i.category==='photos')
+    : tab === 'videos' ? galleryItems.filter(i=>i.category==='videos')
+    : galleryItems.filter(i=>i.category==='events');
+  if(filtered.length === 0) return;
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = filtered.map((item, idx) => `
+    <div class="gallery-item" style="aspect-ratio:1;opacity:1;${idx===0?'grid-column:span 2':''}">
+      ${item.isVideo
+        ? `<video src="${item.dataUrl}" style="width:100%;height:100%;object-fit:cover;" muted loop playsinline></video>`
+        : `<img src="${item.dataUrl}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">`}
+      <div class="hover-overlay"><span>${item.caption||'View'}</span></div>
+    </div>`).join('');
+}
+
+// ADMIN LOGIN
+function openAdminLogin() { document.getElementById('admin-login-modal').classList.add('open'); }
+function doAdminLogin() {
+  if(v('ap') === PASS) {
+    closeModal('admin-login-modal');
+    document.getElementById('ap').value = '';
+    openAdmin();
+  } else {
+    toast('Incorrect password. Access denied.');
+    document.getElementById('ap').value = '';
+  }
+}
+function openAdmin() {
+  document.getElementById('admin-panel').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  document.getElementById('upload-btn').style.display = 'inline-flex';
+  switchATab('logo');
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// AUTH
+function openModal(t) {
+  if(t==='login'||t==='register') {
+    document.getElementById('auth-modal').classList.add('open');
+    authTab(t);
+  } else if(t==='pastor') {
+    document.getElementById('pastor-modal').classList.add('open');
+    document.getElementById('pm-form').style.display = 'block';
+    document.getElementById('pm-ok').style.display = 'none';
+  }
+}
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function authTab(t) {
+  ['fl','fr'].forEach(id => { document.getElementById(id).classList.remove('active'); document.getElementById(id).style.display = ''; });
+  ['tl','tr'].forEach(id => document.getElementById(id).classList.remove('active'));
+  document.getElementById('auth-ok').style.display = 'none';
+  if(t==='login') { document.getElementById('fl').classList.add('active'); document.getElementById('tl').classList.add('active'); }
+  else { document.getElementById('fr').classList.add('active'); document.getElementById('tr').classList.add('active'); }
+}
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  if(!email || !pass) { toast('Please enter your email and password'); return; }
+  const btn = document.querySelector('#fl .form-submit');
+  btn.textContent = 'Signing in...'; btn.disabled = true;
+  try {
+    const { signInWithEmailAndPassword } = window.fbFns;
+    await signInWithEmailAndPassword(window.fbAuth, email, pass);
+    document.getElementById('fl').style.display = 'none';
+    document.getElementById('auth-ok').style.display = 'block';
+    document.getElementById('auth-ok-msg').textContent = 'Welcome back! You are now signed in.';
+    setTimeout(() => closeModal('auth-modal'), 2000);
+  } catch(e) {
+    let msg = 'Sign in failed. Please check your details.';
+    if(e.code === 'auth/user-not-found') msg = 'No account found with this email.';
+    if(e.code === 'auth/wrong-password') msg = 'Incorrect password. Please try again.';
+    if(e.code === 'auth/invalid-email') msg = 'Please enter a valid email address.';
+    if(e.code === 'auth/too-many-requests') msg = 'Too many attempts. Please try again later.';
+    toast(msg);
+  } finally { btn.textContent = 'Sign In ✦'; btn.disabled = false; }
+}
+function previewProfilePic(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const preview = document.getElementById('pic-preview');
+    const placeholder = document.getElementById('pic-placeholder');
+    const hint = document.getElementById('pic-change-hint');
+    preview.src = ev.target.result;
+    preview.style.display = 'block';
+    placeholder.style.display = 'none';
+    hint.style.display = 'block';
+    // Store for use on success screen
+    window._profilePicData = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function assignRole(sel) {
+  const member = sel.getAttribute('data-member');
+  const uid = sel.getAttribute('data-uid');
+  const role = sel.value;
+  const row = sel.closest('.msg-item');
+  const lbl = row ? row.querySelector('.member-role-label') : null;
+  if(lbl) lbl.textContent = role;
+  if(role === '⭐ Lead Pastor') {
+    document.getElementById('lead-pastor-name').textContent = member;
+    document.querySelectorAll('.role-sel').forEach(s => {
+      if(s !== sel && s.value === '⭐ Lead Pastor') {
+        s.value = 'Church Member';
+        const r = s.closest('.msg-item');
+        const l = r ? r.querySelector('.member-role-label') : null;
+        if(l) l.textContent = 'Church Member';
+        // Update other member in Firestore too
+        const oUid = s.getAttribute('data-uid');
+        if(oUid && window.fbFns) {
+          const { updateDoc, doc } = window.fbFns;
+          updateDoc(doc(window.fbDb, 'members', oUid), { role: 'Church Member' }).catch(console.error);
+        }
+      }
+    });
+    toast(`⭐ ${member} has been set as Lead Pastor!`);
+  } else {
+    if(document.getElementById('lead-pastor-name').textContent === member) {
+      document.getElementById('lead-pastor-name').textContent = 'Not yet assigned';
+    }
+    toast(`✦ ${member}'s role updated to ${role}`);
+  }
+  // Save to Firestore if uid available
+  if(uid && window.fbFns) {
+    try {
+      const { updateDoc, doc } = window.fbFns;
+      await updateDoc(doc(window.fbDb, 'members', uid), { role });
+    } catch(e) { console.error('Role update failed:', e); }
+  }
+}
+
+async function doRegister() {
+  const role = v('reg-role');
+  if(!role) { toast('Please select your role / position in the church'); return; }
+  const firstName = document.getElementById('reg-fname').value.trim();
+  const lastName  = document.getElementById('reg-lname').value.trim();
+  const email     = document.getElementById('reg-email').value.trim();
+  const pass      = document.getElementById('reg-pass').value;
+  const branch    = v('reg-branch');
+  if(!firstName||!lastName) { toast('Please enter your first and last name'); return; }
+  if(!email) { toast('Please enter your email address'); return; }
+  if(pass.length < 6) { toast('Password must be at least 6 characters'); return; }
+
+  const btn = document.querySelector('#fr .form-submit');
+  btn.textContent = 'Creating profile...'; btn.disabled = true;
+
+  try {
+    const { createUserWithEmailAndPassword, updateProfile, ref, uploadBytes, getDownloadURL, setDoc, doc, serverTimestamp } = window.fbFns;
+    // 1. Create auth account
+    const cred = await createUserWithEmailAndPassword(window.fbAuth, email, pass);
+    const user = cred.user;
+    const displayName = firstName + ' ' + lastName;
+    await updateProfile(user, { displayName });
+
+    // 2. Upload profile picture if provided
+    let photoURL = null;
+    if(window._profilePicData) {
+      const blob = await (await fetch(window._profilePicData)).blob();
+      const storageRef = ref(window.fbStorage, `profiles/${user.uid}/avatar`);
+      await uploadBytes(storageRef, blob);
+      photoURL = await getDownloadURL(storageRef);
+      await updateProfile(user, { photoURL });
+    }
+
+    // 3. Save member profile to Firestore
+    await setDoc(doc(window.fbDb, 'members', user.uid), {
+      uid: user.uid,
+      displayName,
+      firstName,
+      lastName,
+      email,
+      role,
+      branch,
+      photoURL: photoURL || null,
+      joinedAt: serverTimestamp(),
+      threads: 0,
+      posts: 0,
+      preferredLang: window.DHCM_LANG || 'en'
+    });
+
+    // 4. Show success
+    const roleClean = role.replace('⭐ ','');
+    const okEl = document.getElementById('auth-ok');
+    document.getElementById('fr').style.display = 'none';
+    okEl.style.display = 'block';
+    if(photoURL) {
+      const img = document.createElement('img');
+      img.src = photoURL;
+      img.className = 'success-profile-pic';
+      img.style.cssText = 'width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 20px rgba(201,168,76,0.4);margin-bottom:10px;display:block;margin-left:auto;margin-right:auto;';
+      const existing = okEl.querySelector('.success-profile-pic');
+      if(existing) existing.remove();
+      okEl.insertBefore(img, okEl.firstChild);
+    }
+    document.getElementById('auth-ok-msg').textContent = `Welcome to the family! You've joined as a ${roleClean}.`;
+    window._profilePicData = null;
+    setTimeout(() => { closeModal('auth-modal'); }, 3000);
+  } catch(e) {
+    let msg = 'Registration failed. Please try again.';
+    if(e.code === 'auth/email-already-in-use') msg = 'An account with this email already exists. Please sign in.';
+    if(e.code === 'auth/invalid-email') msg = 'Please enter a valid email address.';
+    if(e.code === 'auth/weak-password') msg = 'Password is too weak. Use at least 6 characters.';
+    toast(msg);
+  } finally { btn.textContent = 'Create My Profile ✦'; btn.disabled = false; }
+}
+function doPastorMsg() {
+  if(!v('pm-n')) { toast('Please enter your name'); return; }
+  document.getElementById('pm-form').style.display = 'none';
+  document.getElementById('pm-ok').style.display = 'block';
+  setTimeout(() => closeModal('pastor-modal'), 3000);
+}
+
+// CONTACT FORM
+async function sendMsg() {
+  const name = v('fn'), email = v('fe'), to = v('ft'), subject = v('fs'), body = v('fb');
+  if(!name || !to) { toast('Please fill in your name and select a recipient'); return; }
+  const btn = document.querySelector('#contact .form-submit');
+  btn.textContent = 'Sending...'; btn.disabled = true;
+  try {
+    const { addDoc, collection, serverTimestamp } = window.fbFns;
+    await addDoc(collection(window.fbDb, 'messages'), {
+      name, email, to, subject, body,
+      read: false,
+      timestamp: serverTimestamp()
+    });
+    toast('✦ Message sent successfully! We will get back to you soon.');
+    ['fn','fe','fs','fb'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    document.getElementById('ft').value = '';
+    // Update admin badge
+    const c = parseInt(document.getElementById('am').textContent)||0;
+    document.getElementById('am').textContent = c + 1;
+  } catch(e) {
+    toast('Message could not be sent. Please try again.');
+    console.error(e);
+  } finally { btn.textContent = 'Send Message ✦'; btn.disabled = false; }
+}
+
+// GALLERY
+function gTab(el) {
+  document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const tab = el.textContent.toLowerCase().trim();
+  renderPublicGallery(tab);
+}
+
+// TOAST
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ═══════════════════════════════════════════════
+// SOCIAL MEDIA FEED — DIRECT UPLOAD (FULL QUALITY)
+// ═══════════════════════════════════════════════
+let socialPosts = [];
+let socialFilter = 'all';
+let socialUploadQueue = []; // files pending caption entry
+
+function switchSocialTab(el, tab) {
+  document.querySelectorAll('.social-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  socialFilter = tab;
+  renderSocialFeed();
+}
+
+// ── Admin: handle file upload ──────────────────
+function handleSocialUpload(e) {
+  const files = Array.from(e.target.files);
+  if(!files.length) return;
+  const queue = document.getElementById('social-upload-queue');
+  files.forEach((file, i) => {
+    const uid = 'sp_' + Date.now() + '_' + i;
+    const isVideo = file.type.startsWith('video/');
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      const card = document.createElement('div');
+      card.id = 'queue_' + uid;
+      card.style.cssText = 'background:var(--navy);border:1px solid rgba(201,168,76,0.25);border-radius:6px;padding:16px;margin-bottom:14px;display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:start;';
+      card.innerHTML = `
+        <div style="border-radius:6px;overflow:hidden;border:1px solid rgba(201,168,76,0.2);aspect-ratio:1;background:#000;display:flex;align-items:center;justify-content:center;">
+          ${isVideo
+            ? `<video src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;" muted playsinline></video>`
+            : `<img src="${dataUrl}" style="width:100%;height:100%;object-fit:cover;">`}
+        </div>
+        <div>
+          <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:6px;">${isVideo ? '🎬 Video' : '📸 Photo'} · ${(file.size/1024/1024).toFixed(1)}MB</div>
+          <div class="afg" style="margin-bottom:10px"><label>Platform</label>
+            <select id="plat_${uid}" style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:9px 13px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;">
+              <option value="instagram">📸 Instagram</option>
+              <option value="tiktok">🎬 TikTok</option>
+              <option value="both">Both Platforms</option>
+            </select>
+          </div>
+          <div class="afg" style="margin-bottom:10px"><label>Caption</label>
+            <textarea id="cap_${uid}" placeholder="Write your caption here..." style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(201,168,76,0.2);color:var(--text);padding:9px 13px;border-radius:4px;font-family:'Lato',sans-serif;font-size:13px;outline:none;resize:vertical;min-height:60px;"></textarea>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button onclick="publishSocialPost('${uid}','${dataUrl.substring(0,30)}...',${isVideo})" data-url="${uid}" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;background:var(--gold);color:var(--navy);border:none;padding:10px 20px;border-radius:4px;cursor:pointer;text-transform:uppercase;font-weight:700;">✦ Post to Website</button>
+            <button onclick="document.getElementById('queue_${uid}').remove()" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;background:transparent;color:#e74c3c;border:1px solid rgba(231,76,60,0.4);padding:10px 16px;border-radius:4px;cursor:pointer;text-transform:uppercase;">Remove</button>
+          </div>
+        </div>`;
+      // Store the actual file data on the element
+      card.dataset.filedata = dataUrl;
+      card.dataset.isvideo = isVideo;
+      queue.appendChild(card);
+    };
+    reader.readAsDataURL(file);
+  });
+  e.target.value = ''; // reset input
+  toast(`✦ ${files.length} file(s) ready — add captions and post!`);
+}
+
+async function publishSocialPost(uid, _ignored, isVideo) {
+  const card = document.getElementById('queue_' + uid);
+  if(!card) return;
+  const dataUrl = card.dataset.filedata;
+  const isVid = card.dataset.isvideo === 'true';
+  const platform = document.getElementById('plat_' + uid).value;
+  const caption = document.getElementById('cap_' + uid).value.trim();
+
+  const btn = card.querySelector('button');
+  btn.textContent = 'Uploading...'; btn.disabled = true;
+
+  try {
+    const { ref, uploadBytes, getDownloadURL, addDoc, collection, serverTimestamp } = window.fbFns;
+    // Upload original file to Firebase Storage at full quality
+    const blob = await (await fetch(dataUrl)).blob();
+    const ext = isVid ? 'mp4' : 'jpg';
+    const storageRef = ref(window.fbStorage, `social/${uid}.${ext}`);
+    await uploadBytes(storageRef, blob, { contentType: blob.type });
+    const downloadURL = await getDownloadURL(storageRef);
+
+    // Save post metadata to Firestore
+    await addDoc(collection(window.fbDb, 'socialPosts'), {
+      platform,
+      mediaUrl: downloadURL,
+      isVideo: isVid,
+      caption: caption || (isVid ? 'New video post' : 'New photo post'),
+      date: new Date().toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}),
+      ts: new Date().toLocaleString(),
+      timestamp: serverTimestamp()
+    });
+
+    card.remove();
+    toast('✦ Post published at full quality — visible worldwide!');
+  } catch(e) {
+    toast('Upload failed. Check your connection and try again.');
+    console.error(e);
+    btn.textContent = '✦ Post to Website'; btn.disabled = false;
+  }
+}
+
+// ── Render public feed ─────────────────────────
+function renderSocialFeed() {
+  const grid = document.getElementById('social-feed-grid');
+  const empty = document.getElementById('social-empty');
+  const banner = document.getElementById('social-connect-banner');
+
+  let filtered = socialPosts;
+  if(socialFilter === 'instagram') filtered = socialPosts.filter(p => p.platform === 'instagram' || p.platform === 'both');
+  else if(socialFilter === 'tiktok') filtered = socialPosts.filter(p => p.platform === 'tiktok' || p.platform === 'both');
+
+  if(socialPosts.length === 0) {
+    grid.innerHTML = ''; empty.style.display = 'none'; banner.style.display = 'block'; return;
+  }
+  banner.style.display = 'none';
+  if(filtered.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  grid.innerHTML = filtered.map(post => {
+    const isIG = post.platform === 'instagram' || post.platform === 'both';
+    const isTT = post.platform === 'tiktok' || post.platform === 'both';
+    const platformLabel = post.platform === 'both'
+      ? `<span class="plat-badge plat-ig">Instagram</span><span class="plat-badge plat-tt" style="margin-left:4px">TikTok</span>`
+      : isIG
+        ? `<span class="plat-badge plat-ig">Instagram</span>`
+        : `<span class="plat-badge plat-tt">TikTok</span>`;
+
+    // Use Firebase Storage URL (mediaUrl) or fallback to dataUrl for local previews
+    const src = post.mediaUrl || post.dataUrl || '';
+    const mediaBlock = post.isVideo
+      ? `<div class="social-card-media" style="aspect-ratio:9/16;max-height:480px;">
+           <video src="${src}" controls playsinline style="width:100%;height:100%;object-fit:contain;background:#000;"></video>
+         </div>`
+      : `<div class="social-card-media" style="aspect-ratio:1;">
+           <img src="${src}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
+         </div>`;
+
+    return `<div class="social-card">
+      ${mediaBlock}
+      <div class="social-card-body">
+        <div class="social-card-platform" style="gap:4px;margin-bottom:8px;">${platformLabel}</div>
+        ${post.caption ? `<div class="social-card-caption">${post.caption}</div>` : ''}
+        <div class="social-card-meta"><span style="color:var(--gray);font-size:11px;">📅 ${post.date}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── Admin post list (manage/delete) ───────────
+function renderSocialAdminList() {
+  const list = document.getElementById('social-admin-list');
+  if(!list) return;
+  if(socialPosts.length === 0) { list.innerHTML = ''; return; }
+  list.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">Posted (${socialPosts.length})</div>` +
+    socialPosts.map(p => `
+      <div class="msg-item" style="display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:4px;overflow:hidden;flex-shrink:0;background:#000;">
+            ${p.isVideo
+              ? `<video src="${p.dataUrl}" style="width:100%;height:100%;object-fit:cover;" muted></video>`
+              : `<img src="${p.dataUrl}" style="width:100%;height:100%;object-fit:cover;">`}
+          </div>
+          <div>
+            <div class="msg-from">${p.caption.substring(0,50)}${p.caption.length>50?'...':''}</div>
+            <div class="msg-subj">${p.platform === 'both' ? 'Instagram & TikTok' : p.platform} · ${p.date}</div>
+          </div>
+        </div>
+        <button onclick="deleteSocialPost('${p.id}')" style="background:transparent;border:1px solid rgba(231,76,60,0.4);color:#e74c3c;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:12px;white-space:nowrap;">Delete</button>
+      </div>`).join('');
+}
+
+async function deleteSocialPost(id) {
+  try {
+    const { deleteDoc, doc } = window.fbFns;
+    await deleteDoc(doc(window.fbDb, 'socialPosts', id));
+    toast('Post removed from feed.');
+  } catch(e) { toast('Could not delete. Try again.'); console.error(e); }
+}
+
+// ═══════════════════════════════════════════════
+// BIBLE READER
+// ═══════════════════════════════════════════════
+const BIBLE_BOOKS = {
+  ot: ['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth',
+       '1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra',
+       'Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Song of Solomon',
+       'Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos',
+       'Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi'],
+  nt: ['Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians',
+       'Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians',
+       '1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter',
+       '1 John','2 John','3 John','Jude','Revelation']
+};
+
+const CHAPTERS = {
+  'Genesis':50,'Exodus':40,'Leviticus':27,'Numbers':36,'Deuteronomy':34,'Joshua':24,
+  'Judges':21,'Ruth':4,'1 Samuel':31,'2 Samuel':24,'1 Kings':22,'2 Kings':25,
+  '1 Chronicles':29,'2 Chronicles':36,'Ezra':10,'Nehemiah':13,'Esther':10,'Job':42,
+  'Psalms':150,'Proverbs':31,'Ecclesiastes':12,'Song of Solomon':8,'Isaiah':66,
+  'Jeremiah':52,'Lamentations':5,'Ezekiel':48,'Daniel':12,'Hosea':14,'Joel':3,
+  'Amos':9,'Obadiah':1,'Jonah':4,'Micah':7,'Nahum':3,'Habakkuk':3,'Zephaniah':3,
+  'Haggai':2,'Zechariah':14,'Malachi':4,'Matthew':28,'Mark':16,'Luke':24,'John':21,
+  'Acts':28,'Romans':16,'1 Corinthians':16,'2 Corinthians':13,'Galatians':6,
+  'Ephesians':6,'Philippians':4,'Colossians':4,'1 Thessalonians':5,'2 Thessalonians':3,
+  '1 Timothy':6,'2 Timothy':4,'Titus':3,'Philemon':1,'Hebrews':13,'James':5,
+  '1 Peter':5,'2 Peter':3,'1 John':5,'2 John':1,'3 John':1,'Jude':1,'Revelation':22
+};
+
+let currentBook = 'John', currentChap = 3;
+let bibleLoggedIn = false;
+
+function openBible() {
+  if(!bibleLoggedIn) {
+    toast('📖 Please sign in or create a profile to access the Bible reader');
+    setTimeout(() => openModal('login'), 800);
+    return;
+  }
+  const modal = document.getElementById('bible-modal');
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  buildBibleSidebar();
+  buildBookDropdown();
+  goToBook('John', 3);
+}
+function closeBible() {
+  document.getElementById('bible-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+function buildBibleSidebar() {
+  const ot = document.getElementById('ot-list');
+  const nt = document.getElementById('nt-list');
+  ot.innerHTML = BIBLE_BOOKS.ot.map(b =>
+    `<div onclick="goToBook('${b}',1)" class="bible-book-item" id="bsi-${b.replace(/ /g,'_')}">${b}</div>`).join('');
+  nt.innerHTML = BIBLE_BOOKS.nt.map(b =>
+    `<div onclick="goToBook('${b}',1)" class="bible-book-item" id="bsi-${b.replace(/ /g,'_')}">${b}</div>`).join('');
+}
+function buildBookDropdown() {
+  const sel = document.getElementById('bible-book');
+  const all = [...BIBLE_BOOKS.ot, ...BIBLE_BOOKS.nt];
+  sel.innerHTML = all.map(b => `<option value="${b}" ${b===currentBook?'selected':''}>${b}</option>`).join('');
+}
+function buildChapterDropdown() {
+  const sel = document.getElementById('bible-chapter');
+  const total = CHAPTERS[currentBook] || 1;
+  sel.innerHTML = Array.from({length:total},(_,i)=>
+    `<option value="${i+1}" ${i+1===currentChap?'selected':''}>${i+1}</option>`).join('');
+}
+function goToBook(book, chap) {
+  currentBook = book; currentChap = chap;
+  document.getElementById('bible-book').value = book;
+  buildChapterDropdown();
+  // Highlight sidebar
+  document.querySelectorAll('.bible-book-item').forEach(el => el.classList.remove('active'));
+  const sid = document.getElementById('bsi-'+book.replace(/ /g,'_'));
+  if(sid) { sid.classList.add('active'); sid.scrollIntoView({block:'nearest'}); }
+  fetchAndDisplayChapter();
+}
+function loadChapter() {
+  currentBook = document.getElementById('bible-book').value;
+  currentChap = parseInt(document.getElementById('bible-chapter').value);
+  goToBook(currentBook, currentChap);
+}
+function prevChapter() {
+  if(currentChap > 1) goToBook(currentBook, currentChap-1);
+  else {
+    const all = [...BIBLE_BOOKS.ot, ...BIBLE_BOOKS.nt];
+    const idx = all.indexOf(currentBook);
+    if(idx > 0) { const prev = all[idx-1]; goToBook(prev, CHAPTERS[prev]); }
+  }
+}
+function nextChapter() {
+  if(currentChap < CHAPTERS[currentBook]) goToBook(currentBook, currentChap+1);
+  else {
+    const all = [...BIBLE_BOOKS.ot, ...BIBLE_BOOKS.nt];
+    const idx = all.indexOf(currentBook);
+    if(idx < all.length-1) goToBook(all[idx+1], 1);
+  }
+}
+async function fetchAndDisplayChapter() {
+  const content = document.getElementById('bible-content');
+  content.innerHTML = `<div style="text-align:center;padding:60px 0"><div style="font-size:32px;margin-bottom:12px">📖</div><p style="font-family:'Cinzel',serif;color:var(--gray);letter-spacing:2px">Loading ${currentBook} ${currentChap}...</p></div>`;
+  try {
+    const res = await fetch(`https://bible-api.com/${encodeURIComponent(currentBook)}+${currentChap}?translation=kjv`);
+    const data = await res.json();
+    if(data.error) throw new Error(data.error);
+    const verses = data.verses || [];
+    content.innerHTML = `
+      <div style="margin-bottom:30px">
+        <h2 style="font-family:'Cinzel Decorative',serif;font-size:clamp(20px,3vw,32px);color:var(--gold);margin-bottom:6px">${currentBook}</h2>
+        <div style="font-family:'Cinzel',serif;font-size:13px;color:var(--gray);letter-spacing:3px;text-transform:uppercase;margin-bottom:24px">Chapter ${currentChap}</div>
+        <div style="width:40px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin-bottom:30px"></div>
+      </div>
+      <div style="line-height:2.2;font-size:16px;color:var(--text);">
+        ${verses.map(v=>`<span style="display:inline"><sup style="font-family:'Cinzel',serif;font-size:10px;color:var(--gold);margin-right:4px;vertical-align:super">${v.verse}</sup>${v.text.trim()} </span>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:50px;padding-top:24px;border-top:1px solid rgba(201,168,76,0.15);">
+        <button onclick="prevChapter()" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:12px 24px;border-radius:2px;cursor:pointer;text-transform:uppercase;">← Previous</button>
+        <button onclick="nextChapter()" style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--navy);background:var(--gold);border:1px solid var(--gold);padding:12px 24px;border-radius:2px;cursor:pointer;text-transform:uppercase;font-weight:700;">Next Chapter →</button>
+      </div>`;
+    content.scrollTop = 0;
+  } catch(e) {
+    content.innerHTML = `<div style="text-align:center;padding:60px 20px"><div style="font-size:40px;margin-bottom:16px">📡</div><p style="font-family:'Cinzel',serif;color:var(--gray);letter-spacing:1px">Unable to load scripture right now.<br>Please check your connection and try again.</p><button onclick="fetchAndDisplayChapter()" style="margin-top:20px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);background:transparent;border:1px solid var(--gold);padding:12px 24px;border-radius:2px;cursor:pointer;text-transform:uppercase;">Retry</button></div>`;
+  }
+}
+async function bibleSearch() {
+  const q = document.getElementById('bible-search').value.trim();
+  if(!q) return;
+  const content = document.getElementById('bible-content');
+  content.innerHTML = `<div style="text-align:center;padding:60px 0"><div style="font-size:32px;margin-bottom:12px">🔍</div><p style="font-family:'Cinzel',serif;color:var(--gray);letter-spacing:2px">Searching for "${q}"...</p></div>`;
+  try {
+    const res = await fetch(`https://bible-api.com/${encodeURIComponent(q)}?translation=kjv`);
+    const data = await res.json();
+    if(data.error) throw new Error(data.error);
+    const verses = data.verses || [];
+    content.innerHTML = `
+      <div style="margin-bottom:24px">
+        <h2 style="font-family:'Cinzel',serif;font-size:18px;color:var(--gold);margin-bottom:6px">Search Results</h2>
+        <div style="font-size:13px;color:var(--gray)">"${q}" — ${verses.length} verse(s) found</div>
+      </div>
+      ${verses.map(v=>`
+        <div style="background:var(--navy-mid);border:1px solid rgba(201,168,76,0.2);border-radius:4px;padding:18px;margin-bottom:12px;cursor:pointer;" onclick="goToBook('${v.book_name}',${v.chapter})">
+          <div style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">${v.book_name} ${v.chapter}:${v.verse}</div>
+          <div style="font-size:15px;line-height:1.8;color:var(--text)">${v.text.trim()}</div>
+          <div style="font-size:11px;color:var(--gray);margin-top:8px">Click to read full chapter →</div>
+        </div>`).join('')}`;
+    content.scrollTop = 0;
+  } catch(e) {
+    content.innerHTML = `<div style="text-align:center;padding:40px"><p style="font-family:'Cinzel',serif;color:var(--gray)">No results found for "${q}". Try a different reference like "John 3:16" or "Romans 8".</p></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════
+// ANNOUNCEMENTS
+// ═══════════════════════════════════════════════
+let announcements = [];
+
+async function postAnnouncement() {
+  const title = v('an-title');
+  const cat = v('an-cat');
+  const msg = v('an-msg');
+  const date = v('an-date');
+  if(!title) { toast('Please enter an announcement title'); return; }
+  const roster = {
+    preacher: v('an-preacher'), interpreter: v('an-interpreter'),
+    worship: v('an-worship'), usher: v('an-usher'),
+    musician: v('an-musician'), choir: v('an-choir')
+  };
+  const hasRoster = Object.values(roster).some(r => r && r.trim() !== '');
+  const btn = document.querySelector('#announce-modal .form-submit');
+  btn.textContent = 'Posting...'; btn.disabled = true;
+  try {
+    const { addDoc, collection, serverTimestamp } = window.fbFns;
+    await addDoc(collection(window.fbDb, 'announcements'), {
+      title, cat, msg,
+      date: date || new Date().toISOString().split('T')[0],
+      roster: hasRoster ? roster : null,
+      ts: new Date().toLocaleString(),
+      timestamp: serverTimestamp()
+    });
+    closeModal('announce-modal');
+    ['an-title','an-msg','an-date','an-preacher','an-interpreter','an-worship','an-usher','an-musician','an-choir'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    toast('📢 Announcement posted — visible worldwide instantly!');
+  } catch(e) {
+    toast('Could not post announcement. Please try again.');
+    console.error(e);
+  } finally { btn.textContent = '📢 Post Announcement ✦'; btn.disabled = false; }
+}
+
+function renderAnnouncements() {
+  const grid = document.getElementById('announcements-grid');
+  const none = document.getElementById('no-announcements');
+  if(announcements.length === 0) {
+    grid.innerHTML = ''; none.style.display = 'block'; return;
+  }
+  none.style.display = 'none';
+  const catIcon = {
+    'Service Roster':'📋','Preaching':'🎤','Special Event':'🎉','Prayer':'🙏','General':'📌'
+  };
+  grid.innerHTML = announcements.map(a => `
+    <div style="background:var(--navy-mid);border:1px solid rgba(201,168,76,0.25);border-radius:4px;overflow:hidden;position:relative;">
+      <div style="background:linear-gradient(to right,rgba(201,168,76,0.15),transparent);padding:18px 20px 14px;border-bottom:1px solid rgba(201,168,76,0.15);">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span style="font-size:20px">${catIcon[a.cat]||'📌'}</span>
+          <span style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase">${a.cat}</span>
+        </div>
+        <div style="font-family:'Cinzel',serif;font-size:17px;color:var(--white);margin-bottom:4px">${a.title}</div>
+        <div style="font-size:12px;color:var(--gray)">📅 ${formatDate(a.date)}</div>
+      </div>
+      ${a.roster ? `
+      <div style="padding:16px 20px">
+        <div style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px">Service Roster</div>
+        ${a.roster.preacher ? `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px"><span style="color:var(--gray)">🎤 Preaching</span><span style="color:var(--white);font-weight:700">${a.roster.preacher}</span></div>` : ''}
+        ${a.roster.interpreter ? `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px"><span style="color:var(--gray)">🗣 Interpreter</span><span style="color:var(--white);font-weight:700">${a.roster.interpreter}</span></div>` : ''}
+        ${a.roster.worship ? `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px"><span style="color:var(--gray)">🎵 Worship</span><span style="color:var(--white);font-weight:700">${a.roster.worship}</span></div>` : ''}
+        ${a.roster.choir ? `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px"><span style="color:var(--gray)">🎶 Choir</span><span style="color:var(--white);font-weight:700">${a.roster.choir}</span></div>` : ''}
+        ${a.roster.musician ? `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:13px"><span style="color:var(--gray)">🎹 Musician</span><span style="color:var(--white);font-weight:700">${a.roster.musician}</span></div>` : ''}
+        ${a.roster.usher ? `<div style="display:flex;justify-content:space-between;padding:7px 0;font-size:13px"><span style="color:var(--gray)">🤝 Usher</span><span style="color:var(--white);font-weight:700">${a.roster.usher}</span></div>` : ''}
+      </div>` : ''}
+      ${a.msg ? `<div style="padding:${a.roster?'0 20px 16px':'16px 20px'};font-size:14px;color:var(--gray);line-height:1.7">${a.msg}</div>` : ''}
+      <div style="padding:10px 20px;border-top:1px solid rgba(201,168,76,0.1);font-size:11px;color:rgba(122,139,168,0.5)">Posted ${a.ts}</div>
+    </div>`).join('');
+}
+
+function renderAdminAnnouncements() {
+  const list = document.getElementById('admin-announce-list');
+  if(announcements.length === 0) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--gray)">No announcements posted yet.</p>'; return;
+  }
+  list.innerHTML = announcements.map(a => `
+    <div class="msg-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+      <div>
+        <div class="msg-from">${a.title}</div>
+        <div class="msg-subj">${a.cat} · ${formatDate(a.date)}</div>
+        <div class="msg-prev">${a.msg || (a.roster ? 'Service roster posted' : '')}</div>
+      </div>
+      <button onclick="deleteAnnouncement(${a.id})" style="background:transparent;border:1px solid rgba(231,76,60,0.4);color:#e74c3c;padding:6px 12px;border-radius:4px;cursor:pointer;font-size:12px;white-space:nowrap;transition:all 0.2s;" onmouseover="this.style.background='rgba(231,76,60,0.1)'" onmouseout="this.style.background='transparent'">Delete</button>
+    </div>`).join('');
+}
+
+async function deleteAnnouncement(id) {
+  try {
+    const { deleteDoc, doc } = window.fbFns;
+    await deleteDoc(doc(window.fbDb, 'announcements', id));
+    toast('Announcement removed.');
+  } catch(e) { toast('Could not delete. Try again.'); console.error(e); }
+}
+
+function formatDate(d) {
+  if(!d) return '';
+  const dt = new Date(d + 'T00:00:00');
+  return dt.toLocaleDateString('en-GB', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+
+// Roster fields toggle based on category
+document.addEventListener('change', e => {
+  if(e.target.id === 'an-cat') {
+    const rf = document.getElementById('roster-fields');
+    if(rf) rf.style.display = e.target.value === 'Service Roster' ? 'block' : 'none';
+  }
+});
+
+// ── Auth UI state helpers ─────────────────────────────────────────────────
+function showLoggedInState(user) {
+  // Update nav buttons to show profile
+  const btns = document.querySelector('.nav-btns');
+  if(!btns) return;
+  const name = user.displayName || user.email.split('@')[0];
+  const photo = user.photoURL;
+  btns.innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="showProfileMenu()">
+      ${photo ? `<img src="${photo}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);">` : `<div style="width:34px;height:34px;border-radius:50%;background:rgba(201,168,76,0.2);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px;">👤</div>`}
+      <span style="font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>
+    </div>
+    <button onclick="doSignOut()" class="btn-login">Sign Out</button>`;
+}
+function showLoggedOutState() {
+  const btns = document.querySelector('.nav-btns');
+  if(!btns) return;
+  btns.innerHTML = `<button class="btn-login" onclick="openModal('login')">Sign In</button><button class="btn-join" onclick="openModal('register')">Join Us</button>`;
+}
+async function doSignOut() {
+  try {
+    await window.fbFns.signOut(window.fbAuth);
+    toast('You have been signed out. Come back soon! 🙏');
+  } catch(e) { console.error(e); }
+}
+async function forgotPassword() {
+  const email = document.getElementById('login-email').value.trim();
+  if(!email) { toast('Enter your email address above first, then click Forgot password'); return; }
+  try {
+    const { sendPasswordResetEmail } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js');
+    await sendPasswordResetEmail(window.fbAuth, email);
+    toast('Password reset email sent! Check your inbox.');
+  } catch(e) { toast('Could not send reset email. Check the email address.'); }
+}
+function showProfileMenu() {
+  if(!window.currentUser) return;
+  openModal('login');
+}
+
+// ── Load members list from Firestore for admin ────────────────────────────
+async function loadMembersForAdmin() {
+  if(!window.fbFns) return;
+  try {
+    const { getDocs, collection } = window.fbFns;
+    const snap = await getDocs(collection(window.fbDb, 'members'));
+    const list = document.getElementById('members-list');
+    if(!list) return;
+    if(snap.empty) { list.innerHTML = '<p style="color:var(--gray);font-size:13px">No members registered yet.</p>'; return; }
+    list.innerHTML = snap.docs.map(d => {
+      const m = d.data();
+      const uid = d.id;
+      return `<div class="msg-item" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;">
+          ${m.photoURL ? `<img src="${m.photoURL}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--gold);">` : `<div style="width:40px;height:40px;border-radius:50%;background:rgba(201,168,76,0.1);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;">👤</div>`}
+          <div>
+            <div class="msg-from">${m.displayName || m.email}</div>
+            <div class="msg-subj">${m.branch||''} · <span class="member-role-label">${m.role||'Member'}</span></div>
+            <div class="msg-prev">${m.email}</div>
+          </div>
+        </div>
+        <select class="role-sel" data-member="${m.displayName||m.email}" data-uid="${uid}" onchange="assignRole(this)">
+          ${['Choir Member','Worship Leader','Musician / Machinist','Interpreter','Usher','Elder','Pastor','Church Member','Visitor','⭐ Lead Pastor'].map(r=>`<option ${r===m.role?'selected':''}>${r}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('');
+    // Update count
+    document.querySelector('.n')?.setAttribute('data-members', snap.size);
+  } catch(e) { console.error('Members load failed:', e); }
+}
+
+// ── Load messages from Firestore for admin ────────────────────────────────
+async function loadMessagesForAdmin() {
+  if(!window.fbFns) return;
+  try {
+    const { getDocs, collection, query, orderBy } = window.fbFns;
+    const snap = await getDocs(query(collection(window.fbDb,'messages'), orderBy('timestamp','desc')));
+    const inbox = document.getElementById('inbox');
+    if(!inbox) return;
+    if(snap.empty) { inbox.innerHTML='<p style="color:var(--gray);font-size:13px">No messages yet.</p>'; return; }
+    inbox.innerHTML = snap.docs.map(d => {
+      const m = d.data();
+      return `<div class="msg-item">
+        <div class="msg-from">${m.name} ${!m.read?'<span class="nbadge">New</span>':''}</div>
+        <div class="msg-subj">${m.subject||'(No subject)'} — To: ${m.to||'General'}</div>
+        <div class="msg-prev">${(m.body||'').substring(0,80)}${(m.body||'').length>80?'...':''}</div>
+        <div style="font-size:11px;color:rgba(122,139,168,0.5);margin-top:4px">${m.email||''}</div>
+      </div>`;
+    }).join('');
+  } catch(e) { console.error('Messages load failed:', e); }
+}
+
+// Hook into admin tab switches to load live data
+const _origSwitchATab = switchATab;
+function switchATab(key) {
+  _origSwitchATab(key);
+  if(key === 'members') loadMembersForAdmin();
+  if(key === 'messages') loadMessagesForAdmin();
+}
+
+
+// ════════════════════════════════════════════════════════════════
+// LANGUAGE SYSTEM — English / Luganda / Swahili
+// ════════════════════════════════════════════════════════════════
+
+// All translations. English values come from the existing site content (D object + static HTML).
+// Luganda (lg) and Swahili (sw) are full translations.
+const LANG_STRINGS = {
+  // ── STATIC HTML elements (data-i18n="key") ──
+  // Hero
+  'hero.badge':      { en:'✦ Welcome to Our House of Worship ✦', lg:'✦ Tukuwa Mu Nju Yaffe y\'Okusinza ✦', sw:'✦ Karibu Nyumba Yetu ya Ibada ✦' },
+  'hero.tagline':    { en:'Harvesting Souls for the Kingdom',     lg:'Okukungula Emyoyo Okulinnya Obwakabaka', sw:'Kuvuna Roho kwa Ufalme' },
+  'hero.verse':      { en:'\"The harvest is plentiful, but the workers are few. Ask the Lord of the harvest, therefore, to send out workers into his harvest field.\" — Luke 10:2',
+                       lg:'\"Ebibala bya bungi naye abakoozi mbalala. Noolwekyo musabe Mukama w\'ebibala abasseko abakoozi mu ggimba lye.\" — Luka 10:2',
+                       sw:'\"Mavuno ni mengi, lakini wavunaji ni wachache. Basi mwombeni Bwana wa mavuno, awatume wavunaji katika shamba lake.\" — Luka 10:2' },
+  'hero.cta1':       { en:'Join a Service',  lg:'Yingira mu Nabiifo', sw:'Jiunge na Ibada' },
+  'hero.cta2':       { en:'Learn More',      lg:'Nnyonnyola Nate',    sw:'Jifunze Zaidi' },
+  'hero.scroll':     { en:'Scroll',          lg:'Simbula',            sw:'Tembeza' },
+
+  // Nav
+  'nav.about':       { en:'About',       lg:'Ebikuusa',     sw:'Kuhusu' },
+  'nav.pastor':      { en:'Pastor',      lg:'Musumba',      sw:'Mchungaji' },
+  'nav.services':    { en:'Services',    lg:'Eddiiro',      sw:'Huduma' },
+  'nav.programmes':  { en:'Programmes',  lg:'Ebiragiro',    sw:'Programu' },
+  'nav.gallery':     { en:'Gallery',     lg:'Ebifaananyi',  sw:'Picha' },
+  'nav.branches':    { en:'Branches',    lg:'Amassabo',     sw:'Matawi' },
+  'nav.community':   { en:'Community',   lg:'Ekibiina',     sw:'Jamii' },
+  'nav.notices':     { en:'Notices',     lg:'Obubaka',      sw:'Matangazo' },
+  'nav.social':      { en:'Social',      lg:'Omubano',      sw:'Mitandao' },
+  'nav.contact':     { en:'Contact',     lg:'Twambako',     sw:'Wasiliana' },
+  'nav.bible':       { en:'📖 Bible',   lg:'📖 Baibuli',   sw:'📖 Biblia' },
+  'nav.signin':      { en:'Sign In',     lg:'Yingira',      sw:'Ingia' },
+  'nav.join':        { en:'Join Us',     lg:'Tukolagana',   sw:'Jiunge Nasi' },
+  'nav.signout':     { en:'Sign Out',    lg:'Fuluma',       sw:'Toka' },
+
+  // About
+  'about.label':     { en:'Who We Are',                    lg:'Baatukiira Baani',             sw:'Sisi ni Nani' },
+  'about.title':     { en:'A Community Built on Faith',    lg:'Ekibiina Ekizimbiwa ku Kukkiriza', sw:'Jamii Iliyojengwa kwa Imani' },
+  'about.years_label': { en:'Years of<br>Ministry',        lg:'Emyaka gy\'<br>Obuweereza',   sw:'Miaka ya<br>Huduma' },
+  'about.stat_members': { en:'Members',    lg:'Abantu',     sw:'Wanachama' },
+  'about.stat_branches':{ en:'Branches',   lg:'Amassabo',   sw:'Matawi' },
+  'about.stat_min':     { en:'Ministries', lg:'Ebibiina',   sw:'Huduma' },
+  'about.stat_souls':   { en:'Souls Won',  lg:'Emyoyo',     sw:'Roho' },
+
+  // Pastor
+  'pastor.label':    { en:'Our Leader',           lg:'Omutwe Waffe',         sw:'Kiongozi Wetu' },
+  'pastor.title_section': { en:'About Our Pastor', lg:'Ebikuusa Musumba Waffe', sw:'Kuhusu Mchungaji Wetu' },
+  'pastor.contact':  { en:'Contact the Pastor',   lg:'Yambako Musumba',      sw:'Wasiliana na Mchungaji' },
+
+  // Schedule
+  'sched.label':     { en:'Join Us',              lg:'Tukolagana',           sw:'Jiunge Nasi' },
+  'sched.title':     { en:'Service Times',        lg:'Entuuko z\'Eddiiro',  sw:'Nyakati za Ibada' },
+  'sched.desc':      { en:'We welcome you to worship with us. All are welcome — come as you are.',
+                       lg:'Tukuwa okutulinawo mu kusingiza. Bonna mwakirizibbwa — jja nga bwe oli.',
+                       sw:'Tunakukaribisha kuabudu pamoja nasi. Wote wanakaribika — kuja kama ulivyo.' },
+
+  // Programmes
+  'prog.label':      { en:'What We Do',           lg:'Bye Tukola',           sw:'Tunachofanya' },
+  'prog.title':      { en:'Our Programmes',       lg:'Ebiragiro Byaffe',     sw:'Programu Zetu' },
+
+  // Gallery
+  'gallery.label':   { en:'Our Moments',          lg:'Ebifo Byaffe',         sw:'Matukio Yetu' },
+  'gallery.title':   { en:'Gallery',              lg:'Ebifaananyi',          sw:'Picha na Video' },
+  'gallery.photos':  { en:'Photos',               lg:'Ebifaananyi',          sw:'Picha' },
+  'gallery.videos':  { en:'Videos',               lg:'Amafilisi',            sw:'Video' },
+  'gallery.events':  { en:'Events',               lg:'Ebifo',                sw:'Matukio' },
+  'gallery.upload':  { en:'📷 Upload Media',      lg:'📷 Yongerako Ebifaananyi', sw:'📷 Pakia Picha' },
+  'gallery.view':    { en:'View',                 lg:'Laba',                 sw:'Tazama' },
+
+  // Branches
+  'branch.label':    { en:'Our Locations',        lg:'Ensi Zaffe',           sw:'Maeneo Yetu' },
+  'branch.title':    { en:'Church Branches',      lg:'Amassabo ga Kkanisa',  sw:'Matawi ya Kanisa' },
+
+  // Community
+  'comm.label':      { en:'Our Family',           lg:'Amabwe Gaffe',         sw:'Familia Yetu' },
+  'comm.title':      { en:'The DHCM Community',   lg:'Ekibiina kya DHCM',    sw:'Jamii ya DHCM' },
+  'comm.thread_header': { en:'Recent Conversations', lg:'Okulumba Okunono',  sw:'Mazungumzo ya Hivi Karibuni' },
+  'comm.view_all':   { en:'View All',             lg:'Laba Byonna',          sw:'Ona Yote' },
+  'comm.join_title': { en:'Join the Fellowship',  lg:'Yingira mu Kkooti',    sw:'Jiunge na Ushirika' },
+  'comm.join_desc':  { en:'Create your free profile to access the members community — share verses, start conversations, and connect with fellow believers.',
+                       lg:'Kola akawunti yo ya bwereere okuyingira mu kibiina ky\'abantu — gawana ebitundu, tandika okwogera, n\'okujjukanya n\'abakkiriza bannawe.',
+                       sw:'Tengeneza wasifu wako wa bure kufikia jumuiya ya wanachama — shiriki mistari, anza mazungumzo, na kuungana na waumini wenzako.' },
+  'comm.feat1':      { en:'Share Bible verses & devotions',       lg:'Gawana ebitundu eby\'Ekigambo',        sw:'Shiriki mistari na ibada' },
+  'comm.feat2':      { en:'Start and join conversation threads',  lg:'Tandika n\'oyingire mu bibuuzo',       sw:'Anza na jiunge mazungumzo' },
+  'comm.feat3':      { en:'Connect with church members',          lg:'Jjukanya n\'abantu ba Kkanisa',        sw:'Ungana na wanachama wa kanisa' },
+  'comm.feat4':      { en:'Receive church announcements',         lg:'Been\'a obubaka bwa Kkanisa',          sw:'Pokea matangazo ya kanisa' },
+  'comm.feat5':      { en:'Access members-only content',          lg:'Yingira mu byokulabirako ebya bona',    sw:'Fikia maudhui ya wanachama peke yao' },
+  'comm.create_btn': { en:'Create Your Profile',    lg:'Kola Ebbuluku Lyo',    sw:'Tengeneza Wasifu Wako' },
+  'comm.signin_txt': { en:'Already a member?',      lg:'Wayongedde oyingidde?', sw:'Tayari mwanachama?' },
+  'comm.signin_lnk': { en:'Sign in here',           lg:'Yingira wano',          sw:'Ingia hapa' },
+
+  // Social feed
+  'social.label':    { en:'Follow Our Journey',     lg:'Goberera Ekyokulabirako Kyaffe', sw:'Fuata Safari Yetu' },
+  'social.title':    { en:'Social Media Feed',      lg:'Obubaka bw\'Omubano',           sw:'Mlisho wa Mitandao' },
+  'social.desc':     { en:'Stay connected with our latest posts from Instagram and TikTok — all in one place, without leaving the website.',
+                       lg:'Siimira okujjukanya n\'ebifo byaffe ebipya eby\'Instagram ne TikTok — byonna mu kifo kimu, nga tofuluma ku website.',
+                       sw:'Kaa ukiwa na mawasiliano na machapisho yetu ya hivi karibuni kutoka Instagram na TikTok — yote mahali pamoja.' },
+  'social.all':      { en:'All Posts',              lg:'Ebifo Byonna',       sw:'Machapisho Yote' },
+  'social.nopost':   { en:'No posts yet for this platform.', lg:'Tewaliiwo ebifo ku kandaaki eno.', sw:'Hakuna machapisho bado kwa jukwaa hili.' },
+  'social.connect_title': { en:'Connect Your Socials', lg:'Kwata Omubano Gwo', sw:'Unganisha Mitandao Yako' },
+  'social.connect_desc':  { en:'The admin has not yet linked any social media accounts. Once linked, posts will appear here automatically.',
+                             lg:'Omukuza takyatunga bbirikisanyi ya social media. Bw\'etunga, ebifo birijja kwonekera wano mangu.',
+                             sw:'Msimamizi bado hajaunganisha akaunti za mitandao ya kijamii. Ukiunganishwa, machapisho yataonekana hapa.' },
+
+  // Announcements
+  'ann.label':       { en:'Stay Informed',                     lg:'Manya Ebikuuma',               sw:'Kuwa na Habari' },
+  'ann.title':       { en:'Sunday Notices & Announcements',    lg:'Obubaka bwa Sabbiiti n\'Ebibaka', sw:'Notisi za Jumapili na Matangazo' },
+  'ann.empty':       { en:'No announcements yet. Check back soon.', lg:'Tewaliiwo bubaka. Kukomawo mangu.', sw:'Hakuna matangazo bado. Angalia tena hivi karibuni.' },
+
+  // Contact
+  'contact.label':   { en:'Get In Touch',             lg:'Twambako',                    sw:'Wasiliana Nasi' },
+  'contact.title':   { en:'Contact Us',               lg:'Twambako',                    sw:'Wasiliana Nasi' },
+  'contact.intro':   { en:"We\'d love to hear from you", lg:'Twagala okuwa n\'okuwa', sw:'Tungependa kusikia kutoka kwako' },
+  'contact.loc_lbl': { en:'Location',                 lg:'Ekifo',                       sw:'Mahali' },
+  'contact.ph_lbl':  { en:'Phone',                    lg:'Simu',                        sw:'Simu' },
+  'contact.em_lbl':  { en:'Email',                    lg:'Emeyili',                     sw:'Barua pepe' },
+  'contact.hr_lbl':  { en:'Office Hours',             lg:'Entuuko ez\'Ofiisi',         sw:'Masaa ya Ofisi' },
+  'contact.form_title': { en:'Send Us a Message',     lg:'Tutumaako Obubaka',           sw:'Tutumie Ujumbe' },
+  'contact.name':    { en:'Your Name',                lg:'Erinnya Lyo',                 sw:'Jina Lako' },
+  'contact.email':   { en:'Your Email',               lg:'Emeyili Yo',                  sw:'Barua Pepe Yako' },
+  'contact.to':      { en:'Send To',                  lg:'Tuma Eri',                    sw:'Tuma Kwa' },
+  'contact.subject': { en:'Subject',                  lg:'Ensonga',                     sw:'Mada' },
+  'contact.msg':     { en:'Message',                  lg:'Obubaka',                     sw:'Ujumbe' },
+  'contact.send':    { en:'Send Message ✦',           lg:'Tuma Obubaka ✦',              sw:'Tuma Ujumbe ✦' },
+
+  // Footer
+  'footer.tagline':  { en:'A community of faith, love, and harvest. Serving God and serving people. All are welcome here.',
+                       lg:'Kusaasira Enjiri, okusimba abakkiriza, n\'okukola ku kitundu kyaffe n\'okwagala, amazima, n\'ekisa.',
+                       sw:'Kueneza Injili, kulea waumini, na kuathiri jamii yetu kwa upendo, ukweli, na huruma.' },
+  'footer.quick':    { en:'Quick Links',              lg:'Ebilyusa Ebyangu',            sw:'Viungo vya Haraka' },
+  'footer.ministry': { en:'Ministry',                 lg:'Obuweereza',                  sw:'Huduma' },
+  'footer.connect':  { en:'Connect',                  lg:'Kwata Omubano',               sw:'Unganika' },
+  'footer.rights':   { en:'© 2025 Divine Harvesters Christian Ministries. All rights reserved.',
+                       lg:'© 2025 Divine Harvesters Christian Ministries. Enteeka zonna ezigiriridwa.',
+                       sw:'© 2025 Divine Harvesters Christian Ministries. Haki zote zimehifadhiwa.' },
+  'footer.admin':    { en:'Admin',                    lg:'Omukuza',                     sw:'Msimamizi' },
+
+  // Auth modal
+  'auth.signin_tab': { en:'Sign In',                  lg:'Yingira',                     sw:'Ingia' },
+  'auth.register_tab':{ en:'Register',                lg:'Wandiika',                    sw:'Jisajili' },
+  'auth.email':      { en:'Email Address',            lg:'Endagiriro y\'Emeyili',      sw:'Anwani ya Barua Pepe' },
+  'auth.password':   { en:'Password',                 lg:'Ekigambo ky\'Okulinda',      sw:'Nywila' },
+  'auth.forgot':     { en:'Forgot password?',         lg:'Wabazzewo ekigambo?',         sw:'Umesahau nywila?' },
+  'auth.signin_btn': { en:'Sign In ✦',                lg:'Yingira ✦',                   sw:'Ingia ✦' },
+  'auth.welcome':    { en:'Welcome back! You are now signed in.', lg:'Tukuwa! Wayingidde.', sw:'Karibu tena! Umeingia.' },
+  'auth.fname':      { en:'First Name',               lg:'Linnya Lya Kubanza',          sw:'Jina la Kwanza' },
+  'auth.lname':      { en:'Last Name',                lg:'Linnya Lya Oluvannyuma',      sw:'Jina la Mwisho' },
+  'auth.branch':     { en:'Branch',                   lg:'Essabo',                      sw:'Tawi' },
+  'auth.role':       { en:'Your Role / Position in Church', lg:'Omulimu Gwo mu Kkanisa', sw:'Jukumu Lako Kanisani' },
+  'auth.photo':      { en:'Profile Picture',          lg:'Ekifaananyi ky\'Ebbuluku',   sw:'Picha ya Wasifu' },
+  'auth.create_btn': { en:'Create My Profile ✦',      lg:'Kola Ebbuluku Lyo ✦',        sw:'Tengeneza Wasifu Wangu ✦' },
+  'auth.welcome_family': { en:'Welcome to the family!', lg:'Tukuwa mu Muryango!',       sw:'Karibu katika familia!' },
+
+  // Toast messages
+  'toast.signout':   { en:'You have been signed out. Come back soon! 🙏', lg:'Wafulumya. Komawo mangu! 🙏', sw:'Umetoka. Rudi hivi karibuni! 🙏' },
+  'toast.sent':      { en:'✦ Message sent successfully! We will get back to you soon.', lg:'✦ Obubaka butumiddwa! Tujakuddamu mangu.', sw:'✦ Ujumbe umetumwa! Tutakujibu hivi karibuni.' },
+  'toast.announce':  { en:'📢 Announcement posted — visible worldwide instantly!', lg:'📢 Obubaka buteekeddwa — bukyalagibwa mu nsi yonna!', sw:'📢 Tangazo limetumwa — linaonekana ulimwenguni!' },
+};
+
+// ── Core language state ────────────────────────────────────────
+window.DHCM_LANG = 'en';
+window._splashLangChoice = null;
+
+function t(key) {
+  const entry = LANG_STRINGS[key];
+  if (!entry) return key;
+  return entry[window.DHCM_LANG] || entry['en'] || key;
+}
+
+// ── Apply all translations to the DOM ────────────────────────
+function applyLanguage(lang) {
+  window.DHCM_LANG = lang;
+
+  // Update nav toggle button
+  const flags = { en:'🇬🇧', lg:'🇺🇬', sw:'🌍' };
+  const labels = { en:'EN', lg:'LG', sw:'SW' };
+  const flagEl = document.getElementById('lang-flag-display');
+  const lblEl  = document.getElementById('lang-label-display');
+  if (flagEl) flagEl.textContent = flags[lang];
+  if (lblEl)  lblEl.textContent  = labels[lang];
+
+  // Highlight active in dropdown
+  document.querySelectorAll('.lang-opt').forEach(el => {
+    el.classList.toggle('active', el.dataset.lang === lang);
+  });
+
+  // ── Static elements via data-i18n attribute ──
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+      el.placeholder = val;
+    } else if (el.tagName === 'OPTION') {
+      el.textContent = val;
+    } else {
+      el.innerHTML = val;
+    }
+  });
+
+  // ── Re-run render so D-object text also translates ──
+  applyDTranslations(lang);
+  render();
+
+  // Persist to localStorage (for guests)
+  try { localStorage.setItem('dhcm_lang', lang); } catch(e) {}
+
+  // Persist to Firestore if user is logged in
+  if (window.currentUser && window.fbFns) {
+    const { updateDoc, doc } = window.fbFns;
+    updateDoc(doc(window.fbDb, 'members', window.currentUser.uid), { preferredLang: lang }).catch(() => {});
+  }
+}
+
+// ── Translate the D object fields (tagline, bios, etc.) ──────
+function applyDTranslations(lang) {
+  // Only override if NOT already customised via admin panel
+  // We keep a copy of original D values on first load
+  if (!window._D_EN) {
+    window._D_EN = {
+      tagline: D.tagline, about1: D.about1, about2: D.about2,
+      pastorBio1: D.pastorBio1, pastorBio2: D.pastorBio2,
+    };
+  }
+
+  const translations = {
+    tagline: { en: window._D_EN.tagline, lg: `Okukungula Emyoyo Okulinnya Obwakabaka`, sw: `Kuvuna Roho kwa Ufalme` },
+    about1: {
+      en: window._D_EN.about1,
+      lg: `Divine Harvesters Christian Ministries kya Kkanisa enzijuvu, ejjuddemu Omwoyo Omutukuvu, eyeesigamye ku kusaasira Enjiri ya Yesu Kristo, okusimba abakkiriza, n'okukola ku kitundu kyaffe n'okwagala, amazima, n'ekisa.`,
+      sw: `Divine Harvesters Christian Ministries ni kanisa lenye nguvu, lililojaa Roho Mtakatifu, linalojitoa kueneza Injili ya Yesu Kristo, kulea waumini, na kuathiri jamii yetu kwa upendo, ukweli, na huruma.`
+    },
+    about2: {
+      en: window._D_EN.about2,
+      lg: `Tukkiriza nga omwoyo gwonna gwa muwendo era obulamu bwonna busobola okutabaawa n'amaanyi g'ekigambo kya Katonda. Emiiryango gyaffe giyagulidde bonna — ng'ogoolobereza, ng'okomawo, oba ng'oyimirira mu kukkiriza.`,
+      sw: `Tunaamini kwamba kila roho ni ya thamani na kila maisha yanaweza kubadilishwa na nguvu ya neno la Mungu. Milango yetu iko wazi kwa wote — iwe unatafuta, unarudi, au umeimarishwa katika imani.`
+    },
+    pastorBio1: {
+      en: window._D_EN.pastorBio1,
+      lg: `Musumba waffe omukulu omwagalwa alekeredde emyaka etaana ebiri okukulaakulanya Obwakabaka bwa Katonda. Okuyigiriza n'omwoyo, obuweereza obw'obunnabbi, n'omutima ogw'abasambyebwa, Mukama akozesezza obulamu bwe okubyaza gavumenti eyongerera okukulaakulanya.`,
+      sw: `Mchungaji wetu Mkuu mpendwa amejitoa kwa zaidi ya miongo miwili kujenga Ufalme wa Mungu. Kupitia mahubiri ya moyo, huduma ya kinabii, na moyo kwa waliopotea, Bwana ametumia maisha yake kuzaa harakati inayoendelea kukua.`
+    },
+    pastorBio2: {
+      en: window._D_EN.pastorBio2,
+      lg: `Omusajja ow'omusaala, endowooza, n'okukkiriza okunagaana, akulembera Divine Harvesters n'okwagala kw'omulunzi n'obuvumu bw'omutume.`,
+      sw: `Mtu wa sala, maono, na imani isiyoyumba, anaongoza Divine Harvesters kwa upendo wa mchungaji na ujasiri wa mtume.`
+    },
+  };
+
+  for (const [key, vals] of Object.entries(translations)) {
+    D[key] = vals[lang] || vals['en'];
+  }
+}
+
+// ── Splash screen logic ────────────────────────────────────────
+function selectSplashLang(lang, btn) {
+  window._splashLangChoice = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  const confirmBtn = document.getElementById('lang-confirm-btn');
+  if (confirmBtn) confirmBtn.classList.add('ready');
+  // Update confirm button text based on language
+  const confirmLabels = { en:'Continue ✦', lg:'Ddamu Ogende ✦', sw:'Endelea ✦' };
+  confirmBtn.textContent = confirmLabels[lang] || 'Continue ✦';
+}
+
+function confirmSplashLang() {
+  const lang = window._splashLangChoice;
+  if (!lang) return;
+  const splash = document.getElementById('lang-splash');
+  splash.classList.add('hiding');
+  setTimeout(() => {
+    splash.style.display = 'none';
+    applyLanguage(lang);
+  }, 500);
+}
+
+// ── Nav dropdown toggle ────────────────────────────────────────
+function toggleLangDropdown() {
+  const dd = document.getElementById('lang-dropdown');
+  dd.classList.toggle('open');
+}
+
+function setLanguage(lang) {
+  const dd = document.getElementById('lang-dropdown');
+  if (dd) dd.classList.remove('open');
+  applyLanguage(lang);
+  toast(lang === 'en' ? '🇬🇧 Language set to English' : lang === 'lg' ? '🇺🇬 Olulimi lwatuusiddwa Oluganda' : '🌍 Lugha imewekwa Kiswahili');
+}
+
+// Close dropdown when clicking outside
+document.addEventListener('click', (e) => {
+  const dd = document.getElementById('lang-dropdown');
+  const btn = document.getElementById('lang-toggle-btn');
+  if (dd && !dd.contains(e.target) && btn && !btn.contains(e.target)) {
+    dd.classList.remove('open');
+  }
+});
+
+// ── On load: check saved language preference ──────────────────
+// Lang init handled in main load listener below
+
+// ── On auth: restore user's saved language from Firestore ────
+document.addEventListener('firebase-ready', () => {
+  const { onAuthStateChanged } = window.fbFns || {};
+  if (!onAuthStateChanged) return;
+  // Hook into the auth state — extend existing listener
+  const _origOnAuth = window._onAuthCallback;
+  window._langAuthHooked = true;
+});
+
+// Called from within onAuthStateChanged when user logs in
+function applyUserLanguagePreference(profile) {
+  if (!profile) return;
+  const lang = profile.preferredLang;
+  if (lang && ['en','lg','sw'].includes(lang)) {
+    // Hide splash if still showing
+    const splash = document.getElementById('lang-splash');
+    if (splash) splash.style.display = 'none';
+    applyLanguage(lang);
+  }
+}
+
+// ── Also save language when registering ───────────────────────
+// doRegister() saves to Firestore — we hook into it by saving lang before submit
+const _originalDoRegister = typeof doRegister === 'function' ? doRegister : null;
+
+// INIT
+window.addEventListener('load', () => {
+  // Set today's date as default for announcements
+  const dateEl = document.getElementById('an-date');
+  if(dateEl) dateEl.value = new Date().toISOString().split('T')[0];
+  setTimeout(() => document.getElementById('preloader').classList.add('hidden'), 1200);
+
+  // ── Language init — run BEFORE render so translations are applied correctly ──
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('dhcm_lang'); } catch(e) {}
+
+  if (savedLang && ['en','lg','sw'].includes(savedLang)) {
+    // Returning visitor — skip splash, apply their saved language
+    const splash = document.getElementById('lang-splash');
+    if (splash) { splash.style.display = 'none'; }
+    // applyDTranslations sets D fields before render()
+    applyDTranslations(savedLang);
+    window.DHCM_LANG = savedLang;
+  }
+  // render() uses D fields which are now translated
+  render();
+  // Apply i18n attrs after DOM is rendered
+  if (savedLang && ['en','lg','sw'].includes(savedLang)) {
+    applyLanguage(savedLang);
+  }
+  // else: first-time visitor, splash is shown, language applied on confirm
+  // Visitor count handled by Firebase realtime listener above
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('topbar').style.background = window.scrollY > 50 ? 'rgba(10,22,40,0.99)' : 'rgba(10,22,40,0.96)';
+});
+
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
