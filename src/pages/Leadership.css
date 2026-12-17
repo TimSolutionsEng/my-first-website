@@ -1,0 +1,188 @@
+
+.leadership-page {
+  background: #F7F3EC;
+}
+
+/* Page introduction */
+.leadership-hero {
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgba(24, 28, 27, 0.88), rgba(24, 28, 27, 0.92)),
+    url('/images/hero-preaching.jpg') center/cover;
+}
+
+.leadership-hero-content {
+  max-width: 800px;
+}
+
+.leadership-label {
+  display: inline-block;
+  color: #C69A6B;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.leadership-hero h1 {
+  color: #F7F3EC;
+  font-size: clamp(40px, 6vw, 64px);
+  margin: 0 0 20px;
+}
+
+.leadership-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #D8D2C7;
+  font-size: 17px;
+}
+
+/* Introduction */
+.leadership-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 95px 25px;
+  text-align: center;
+}
+
+.leadership-intro h2 {
+  color: #252820;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 20px;
+}
+
+.leadership-intro p {
+  color: #68665D;
+  font-size: 16px;
+}
+
+/* Leadership team */
+.leadership-team {
+  padding: 90px 25px 100px;
+  background: #E8DFD0;
+}
+
+.leadership-team-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.leadership-team-heading h2 {
+  color: #252820;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 15px;
+}
+
+.leadership-team-heading p {
+  color: #68665D;
+}
+
+.leadership-empty {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 30px;
+  text-align: center;
+  background: #F7F3EC;
+  border-top: 3px solid #A88462;
+  box-shadow: 0 12px 35px rgba(37, 40, 32, 0.07);
+}
+
+.leadership-empty-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #D5C4AE;
+  color: #3A2418;
+  font-size: 25px;
+}
+
+.leadership-empty h3 {
+  color: #252820;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.leadership-empty p {
+  color: #68665D;
+  font-size: 14px;
+}
+
+/* Scripture */
+.leadership-scripture {
+  padding: 95px 25px;
+  text-align: center;
+  background: #252820;
+}
+
+.leadership-scripture blockquote {
+  max-width: 850px;
+  margin: 15px auto 25px;
+  color: #F7F3EC;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3.5vw, 35px);
+  line-height: 1.5;
+}
+
+.leadership-scripture p {
+  color: #C69A6B;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Closing invitation */
+.leadership-invitation {
+  padding: 90px 24px;
+  text-align: center;
+  background: #D5C4AE;
+}
+
+.leadership-invitation h2 {
+  color: #252820;
+  font-size: clamp(32px, 4vw, 45px);
+  margin: 0 0 15px;
+}
+
+.leadership-invitation p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: #514638;
+}
+
+.leadership-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #3A2418;
+  color: #F7F3EC;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.leadership-button:hover {
+  background: #6B4A2E;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .leadership-intro {
+    padding-block: 70px;
+  }
+
+  .leadership-team {
+    padding: 70px 20px;
+  }
+
+  .leadership-empty {
+    padding: 40px 20px;
+  }
+}

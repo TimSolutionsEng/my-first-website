@@ -1,0 +1,188 @@
+
+.ministries-page {
+  background: #F7F1E8;
+}
+
+/* Page introduction */
+.ministries-hero {
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgba(55, 23, 31, 0.88), rgba(55, 23, 31, 0.92)),
+    url('/images/hero-worship.jpg') center/cover;
+}
+
+.ministries-hero-content {
+  max-width: 800px;
+}
+
+.ministry-label {
+  display: inline-block;
+  color: #C49A65;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.ministries-hero h1 {
+  color: #F7F1E8;
+  font-size: clamp(40px, 6vw, 64px);
+  margin: 0 0 20px;
+}
+
+.ministries-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #E7D9CF;
+  font-size: 17px;
+}
+
+/* Introduction */
+.ministries-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 95px 25px;
+  text-align: center;
+}
+
+.ministries-intro h2 {
+  color: #492B32;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 20px;
+}
+
+.ministries-intro p {
+  color: #75635D;
+  font-size: 16px;
+}
+
+/* Ministry listings */
+.ministries-list {
+  padding: 90px 25px 100px;
+  background: #E9DDD1;
+}
+
+.ministries-list-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.ministries-list-heading h2 {
+  color: #492B32;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 15px;
+}
+
+.ministries-list-heading p {
+  color: #75635D;
+}
+
+.ministries-placeholder {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 30px;
+  text-align: center;
+  background: #F7F1E8;
+  border-top: 3px solid #B17A51;
+  box-shadow: 0 12px 35px rgba(73, 43, 50, 0.08);
+}
+
+.ministries-placeholder-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #E9DDD1;
+  color: #492B32;
+  font-size: 25px;
+}
+
+.ministries-placeholder h3 {
+  color: #492B32;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.ministries-placeholder p {
+  color: #75635D;
+  font-size: 14px;
+}
+
+/* Scripture */
+.ministries-scripture {
+  padding: 95px 25px;
+  text-align: center;
+  background: #492B32;
+}
+
+.ministries-scripture blockquote {
+  max-width: 850px;
+  margin: 15px auto 25px;
+  color: #F7F1E8;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3.5vw, 35px);
+  line-height: 1.5;
+}
+
+.ministries-scripture p {
+  color: #D2A66F;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Closing invitation */
+.ministries-invitation {
+  padding: 90px 24px;
+  text-align: center;
+  background: #D8C3A9;
+}
+
+.ministries-invitation h2 {
+  color: #492B32;
+  font-size: clamp(32px, 4vw, 45px);
+  margin: 0 0 15px;
+}
+
+.ministries-invitation p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: #624B45;
+}
+
+.ministries-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #492B32;
+  color: #F7F1E8;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.ministries-button:hover {
+  background: #70444C;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .ministries-intro {
+    padding-block: 70px;
+  }
+
+  .ministries-list {
+    padding: 70px 20px;
+  }
+
+  .ministries-placeholder {
+    padding: 40px 20px;
+  }
+}

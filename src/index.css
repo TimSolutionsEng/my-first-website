@@ -1,0 +1,79 @@
+
+:root {
+  /* Primary colours */
+  --color-forest: #0F1F17;
+  --color-deep-green: #1E3A2E;
+  --color-olive: #3E5A3F;
+
+  /* Earth-tone accents */
+  --color-dark-brown: #3A2418;
+  --color-earth: #6B4A2E;
+  --color-bronze: #A88462;
+
+  /* Backgrounds and neutrals */
+  --color-warm-cream: #D5C4AE;
+  --color-sage: #C7CBB8;
+  --color-charcoal: #4A4A46;
+
+  /* General interface colours */
+  --color-background: #F7F3EC;
+  --color-surface: #FFFFFF;
+  --color-text: #252820;
+  --color-muted: #6B6B61;
+  --color-border: #DED5C8;
+
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-forest);
+}
+
+p {
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}

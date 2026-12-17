@@ -1,0 +1,1168 @@
+
+/* =====================================
+   HERO SLIDESHOW
+===================================== */
+
+.home-hero {
+  position: relative;
+  width: 100%;
+  min-height: 580px;
+  overflow: hidden;
+  background: #0F1F17;
+}
+
+.hero-slide {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  background: #1E3A2E;
+}
+
+.hero-slide-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 31, 23, 0.94),
+    rgba(30, 58, 46, 0.72),
+    rgba(30, 58, 46, 0.15)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 100px 0;
+  color: #F7F3EC;
+}
+
+.hero-content h1 {
+  max-width: 700px;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.1;
+  color: #F7F3EC;
+  margin-bottom: 25px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-content p {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #D5C4AE;
+  margin-bottom: 35px;
+}
+
+.hero-button {
+  display: inline-block;
+  background: #A88462;
+  color: #FFFFFF;
+  padding: 15px 30px;
+  border: 1px solid #D5C4AE;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #D5C4AE;
+  color: #1E3A2E;
+  transform: translateY(-3px);
+}
+
+.hero-controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 2px solid #F7F3EC;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero-dot.active {
+  background: #A88462;
+  border-color: #A88462;
+  transform: scale(1.3);
+}
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.home-welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #D5C4AE,
+    #F7F3EC
+  );
+  padding: 100px 24px;
+  text-align: center;
+}
+
+.home-welcome::before {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgba(58, 36, 24, 0.15);
+  border-radius: 50%;
+  top: -160px;
+  left: -90px;
+}
+
+.home-welcome::after {
+  content: '';
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(58, 36, 24, 0.15);
+  border-radius: 50%;
+  bottom: -140px;
+  right: -70px;
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px 35px;
+  border-top: 2px solid #A88462;
+  border-bottom: 2px solid #A88462;
+}
+
+.welcome-content h2 {
+  color: #1E3A2E;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.welcome-content p {
+  max-width: 720px;
+  margin: 0 auto 32px;
+  color: #3A2418;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.welcome-content .hero-button {
+  background: #1E3A2E;
+  border-color: #1E3A2E;
+  color: #F7F3EC;
+}
+
+.welcome-content .hero-button:hover {
+  background: #A88462;
+  border-color: #A88462;
+  color: #FFFFFF;
+}
+
+/* =====================================
+   ABOUT THE CHURCH
+===================================== */
+
+.home-about {
+  position: relative;
+  overflow: hidden;
+  background: #1E3A2E;
+  padding: 100px 24px;
+}
+
+.home-about::before {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(213, 196, 174, 0.12);
+  border-radius: 50%;
+  top: -190px;
+  right: -100px;
+}
+
+.about-container {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.about-image {
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 5px solid rgba(213, 196, 174, 0.45);
+  box-shadow: 18px 18px 0 rgba(168, 132, 98, 0.35);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.04);
+}
+
+.about-content {
+  max-width: 550px;
+}
+
+.about-label {
+  display: inline-block;
+  color: #A88462;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.about-content h2 {
+  color: #F7F3EC;
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.about-content p {
+  color: #D5C4AE;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.about-content .about-button {
+  display: inline-block;
+  background: #A88462;
+  color: #FFFFFF;
+  padding: 15px 28px;
+  border: 1px solid #A88462;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.about-content .about-button:hover {
+  background: #F7F3EC;
+  color: #1E3A2E;
+  border-color: #F7F3EC;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   OUR BRANCHES PREVIEW
+   Preserve the approved design
+===================================== */
+
+.home-branches {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: linear-gradient(
+    135deg,
+    #0A0F14 0%,
+    #0F3D3E 55%,
+    #2E6F73 100%
+  );
+  text-align: center;
+}
+
+.home-branches::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: #2E6F73;
+  opacity: 0.22;
+  top: -220px;
+  left: -100px;
+}
+
+.home-branches::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #C6601F;
+  opacity: 0.16;
+  bottom: -190px;
+  right: -80px;
+}
+
+.branches-preview {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 55px 35px;
+  border: 1px solid rgba(127, 179, 184, 0.35);
+  border-radius: 18px;
+  background: rgba(15, 61, 62, 0.72);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.branches-preview .about-label {
+  color: #7FB3B8;
+  letter-spacing: 3px;
+}
+
+.branches-preview h2 {
+  color: #EADCC8;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 15px 0;
+}
+
+.branches-preview p {
+  max-width: 580px;
+  margin: 0 auto 30px;
+  color: #EADCC8;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.branches-preview .about-button {
+  display: inline-block;
+  background: #C6601F;
+  color: #FFFFFF;
+  padding: 15px 30px;
+  border-radius: 30px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.branches-preview .about-button:hover {
+  background: #EADCC8;
+  color: #0A0F14;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+  .home-hero,
+  .hero-slide {
+    min-height: 500px;
+  }
+
+  .hero-content {
+    width: calc(100% - 36px);
+    padding: 60px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .home-welcome {
+    padding: 65px 18px;
+  }
+
+  .welcome-content {
+    padding: 35px 18px;
+  }
+
+  .home-about {
+    padding: 70px 20px;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image {
+    height: 320px;
+  }
+
+  .about-content {
+    max-width: 100%;
+  }
+
+  .home-branches {
+    padding: 65px 18px;
+  }
+
+  .branches-preview {
+    padding: 40px 22px;
+  }
+}
+
+/* =====================================
+   MINISTRIES PREVIEW
+===================================== */
+
+.home-ministries {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: linear-gradient(
+    135deg,
+    #EADCC8 0%,
+    #D5C4AE 100%
+  );
+  text-align: center;
+}
+
+.home-ministries::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(58, 36, 24, 0.18);
+  border-radius: 50%;
+  top: -180px;
+  right: -90px;
+}
+
+.home-ministries::after {
+  content: '';
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(168, 132, 98, 0.35);
+  border-radius: 50%;
+  bottom: -140px;
+  left: -70px;
+}
+
+.ministries-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 55px 35px;
+  background: rgba(247, 243, 236, 0.72);
+  border: 1px solid rgba(168, 132, 98, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 18px 45px rgba(58, 36, 24, 0.12);
+}
+
+.ministries-content .about-label {
+  color: #A05A35;
+  letter-spacing: 3px;
+}
+
+.ministries-content h2 {
+  color: #3A2418;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  margin: 15px 0 20px;
+}
+
+.ministries-content p {
+  max-width: 650px;
+  margin: 0 auto 32px;
+  color: #4A4A46;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.ministries-button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #A05A35;
+  color: #FFFFFF;
+  border: 1px solid #A05A35;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ministries-button:hover {
+  background: #3A2418;
+  border-color: #3A2418;
+  transform: translateY(-3px);
+}
+
+/* Responsive Ministries section */
+@media (max-width: 768px) {
+  .home-ministries {
+    padding: 65px 18px;
+  }
+
+  .ministries-content {
+    padding: 40px 22px;
+  }
+}
+
+/* =====================================
+   SERMONS PREVIEW
+===================================== */
+
+.home-sermons {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: #252820;
+}
+
+.sermons-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.sermons-heading {
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.sermons-heading .about-label {
+  color: #C69A6B;
+  letter-spacing: 3px;
+}
+
+.sermons-heading h2 {
+  margin: 16px 0;
+  color: #F1E8D9;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.sermons-heading p {
+  max-width: 580px;
+  color: #C7CBB8;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.sermons-feature {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  min-height: 350px;
+  overflow: hidden;
+  background: #3A2418;
+  border: 1px solid rgba(198, 154, 107, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.sermons-feature-content {
+  padding: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.sermons-tag {
+  color: #C69A6B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.sermons-feature h3 {
+  max-width: 550px;
+  margin: 20px 0;
+  color: #F1E8D9;
+  font-size: clamp(28px, 3.5vw, 40px);
+  line-height: 1.25;
+}
+
+.sermons-feature p {
+  max-width: 520px;
+  margin-bottom: 30px;
+  color: #D5C4AE;
+  line-height: 1.8;
+}
+
+.sermons-button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #C69A6B;
+  color: #252820;
+  border: 1px solid #C69A6B;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.sermons-button:hover {
+  background: transparent;
+  color: #F1E8D9;
+  transform: translateY(-3px);
+}
+
+.sermons-decoration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 35px;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(198, 154, 107, 0.2),
+      transparent 65%
+    ),
+    #4A3022;
+  border-left: 1px solid rgba(198, 154, 107, 0.25);
+}
+
+.sermons-decoration span {
+  margin-bottom: 12px;
+  color: #C69A6B;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+.sermons-decoration strong {
+  color: #F1E8D9;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+/* Responsive Sermons section */
+@media (max-width: 768px) {
+  .home-sermons {
+    padding: 70px 18px;
+  }
+
+  .sermons-heading {
+    margin-bottom: 35px;
+  }
+
+  .sermons-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .sermons-feature-content {
+    padding: 35px 25px;
+  }
+
+  .sermons-decoration {
+    min-height: 220px;
+    border-left: none;
+    border-top: 1px solid rgba(198, 154, 107, 0.25);
+  }
+}
+
+/* =====================================
+   UPCOMING EVENTS PREVIEW
+===================================== */
+
+.home-events {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: #C7CBB8;
+}
+
+.events-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.events-intro .about-label {
+  color: #6B4A2E;
+  letter-spacing: 3px;
+}
+
+.events-intro h2 {
+  margin: 18px 0;
+  color: #1E3A2E;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.events-intro p {
+  max-width: 520px;
+  margin-bottom: 30px;
+  color: #3A2418;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.events-button {
+  display: inline-block;
+  padding: 14px 28px;
+  background: #1E3A2E;
+  color: #F7F3EC;
+  border: 1px solid #1E3A2E;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.events-button:hover {
+  background: transparent;
+  color: #1E3A2E;
+  transform: translateY(-3px);
+}
+
+.events-feature {
+  position: relative;
+  padding: 45px;
+  background: #F7F3EC;
+  border: 1px solid rgba(107, 74, 46, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(30, 58, 46, 0.12);
+}
+
+.events-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin-bottom: 28px;
+  background: #1E3A2E;
+  color: #D5C4AE;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.events-label {
+  color: #A05A35;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.events-feature h3 {
+  margin: 16px 0;
+  color: #1E3A2E;
+  font-size: clamp(26px, 3vw, 35px);
+  line-height: 1.25;
+}
+
+.events-feature p {
+  color: #4A4A46;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.events-text-link {
+  color: #6B4A2E;
+  font-weight: 700;
+  border-bottom: 1px solid #A88462;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.events-text-link:hover {
+  color: #A05A35;
+}
+
+/* Responsive Events section */
+@media (max-width: 768px) {
+  .home-events {
+    padding: 70px 18px;
+  }
+
+  .events-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .events-feature {
+    padding: 32px 25px;
+  }
+}
+
+/* =====================================
+   MEDIA PREVIEW
+===================================== */
+
+.home-media {
+  padding: 100px 24px;
+  background: #3E5A3F;
+}
+
+.media-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.media-heading {
+  max-width: 720px;
+  margin-bottom: 45px;
+}
+
+.media-heading .about-label {
+  color: #D5C4AE;
+  letter-spacing: 3px;
+}
+
+.media-heading h2 {
+  margin: 16px 0;
+  color: #F7F3EC;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.media-heading p {
+  color: #D5C4AE;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.media-gallery {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: repeat(2, 220px);
+  gap: 18px;
+}
+
+.media-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1E3A2E;
+}
+
+.media-card-large {
+  grid-row: span 2;
+}
+
+.media-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.media-card:hover img {
+  transform: scale(1.06);
+}
+
+.media-card-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  background: linear-gradient(
+    to top,
+    rgba(10, 15, 14, 0.9),
+    rgba(10, 15, 14, 0.05)
+  );
+}
+
+.media-card-overlay span {
+  color: #D5C4AE;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.media-card-overlay h3 {
+  margin: 9px 0 0;
+  color: #FFFFFF;
+  font-size: 24px;
+}
+
+.media-action {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.media-button {
+  display: inline-block;
+  padding: 15px 32px;
+  color: #252820;
+  background: #D5C4AE;
+  border: 1px solid #D5C4AE;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.media-button:hover {
+  color: #F7F3EC;
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+/* Responsive Media section */
+@media (max-width: 768px) {
+  .home-media {
+    padding: 70px 18px;
+  }
+
+  .media-gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 260px);
+  }
+
+  .media-card-large {
+    grid-row: auto;
+  }
+
+  .media-card-overlay {
+    padding: 22px;
+  }
+}
+
+/* =====================================
+   LEADERSHIP PREVIEW
+===================================== */
+
+.home-leadership {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: #E8DFD0;
+}
+
+.leadership-container {
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.leadership-intro .about-label {
+  color: #8A6848;
+  letter-spacing: 3px;
+}
+
+.leadership-intro h2 {
+  margin: 18px 0;
+  color: #3A2418;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+}
+
+.leadership-intro p {
+  max-width: 520px;
+  margin-bottom: 30px;
+  color: #4A4A46;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.leadership-button {
+  display: inline-block;
+  padding: 14px 28px;
+  color: #F7F3EC;
+  background: #6B4A2E;
+  border: 1px solid #6B4A2E;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.leadership-button:hover {
+  color: #6B4A2E;
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+.leadership-quote {
+  position: relative;
+  padding: 55px 45px;
+  background: #F7F3EC;
+  border-left: 5px solid #A88462;
+  box-shadow: 0 18px 40px rgba(58, 36, 24, 0.1);
+}
+
+.quote-mark {
+  display: block;
+  color: #A88462;
+  font-family: Georgia, serif;
+  font-size: 75px;
+  line-height: 0.8;
+}
+
+.leadership-quote blockquote {
+  margin: 20px 0;
+  color: #3A2418;
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 2.5vw, 27px);
+  line-height: 1.6;
+}
+
+.leadership-quote p {
+  margin: 0;
+  color: #8A6848;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Responsive Leadership section */
+@media (max-width: 768px) {
+  .home-leadership {
+    padding: 70px 18px;
+  }
+
+  .leadership-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .leadership-quote {
+    padding: 40px 28px;
+  }
+}
+
+/* =====================================
+   CONTACT PREVIEW
+===================================== */
+
+.home-contact {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px;
+  background: #3A2418;
+}
+
+.home-contact::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(213, 196, 174, 0.15);
+  border-radius: 50%;
+  top: -260px;
+  right: -100px;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1150px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.contact-content .about-label {
+  color: #C69A6B;
+  letter-spacing: 2px;
+}
+
+.contact-content h2 {
+  margin: 18px 0;
+  color: #F7F3EC;
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.2;
+}
+
+.contact-content p {
+  max-width: 520px;
+  margin-bottom: 32px;
+  color: #D5C4AE;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.contact-button {
+  display: inline-block;
+  padding: 15px 32px;
+  color: #252820;
+  background: #C69A6B;
+  border: 1px solid #C69A6B;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+  color: #F7F3EC;
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(213, 196, 174, 0.2);
+}
+
+.contact-detail-number {
+  color: #C69A6B;
+  font-family: var(--font-heading);
+  font-size: 23px;
+}
+
+.contact-detail-item h3 {
+  margin: 0 0 8px;
+  color: #F7F3EC;
+  font-size: 21px;
+}
+
+.contact-detail-item p {
+  margin: 0;
+  color: #D5C4AE;
+  line-height: 1.7;
+}
+
+/* Responsive Contact section */
+@media (max-width: 768px) {
+  .home-contact {
+    padding: 70px 18px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+

@@ -1,0 +1,207 @@
+
+.branches-page {
+  background: #F2EBDD;
+}
+
+/* Page introduction */
+.branches-hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgba(42, 34, 25, 0.82), rgba(42, 34, 25, 0.88)),
+    url('/images/hero-congregation.jpg') center/cover;
+}
+
+.branches-hero-content {
+  max-width: 780px;
+}
+
+.branches-label {
+  display: inline-block;
+  color: #B18A5A;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.branches-hero h1 {
+  color: #F7F0E4;
+  font-size: clamp(38px, 6vw, 62px);
+  margin: 0 0 18px;
+}
+
+.branches-hero p {
+  color: #E2D6C5;
+  font-size: 17px;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* Branch listings */
+.branches-list-section {
+  padding: 100px 30px;
+}
+
+.branches-list-heading {
+  max-width: 700px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.branches-list-heading h2 {
+  color: #3A2B20;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 15px;
+}
+
+.branches-list-heading p {
+  color: #756654;
+}
+
+.branches-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.branch-card {
+  background: #FBF8F1;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(58, 43, 32, 0.09);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.branch-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 35px rgba(58, 43, 32, 0.15);
+}
+
+.branch-card-image {
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+}
+
+.branch-card-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.branch-card:hover .branch-card-image img {
+  transform: scale(1.05);
+}
+
+.branch-location {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 8px 13px;
+  background: #3A2B20;
+  color: #F7F0E4;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.branch-card-content {
+  padding: 27px 24px 30px;
+}
+
+.branch-card-label {
+  color: #A88462;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.branch-card-content h3 {
+  color: #3A2B20;
+  font-size: 23px;
+  margin: 13px 0;
+}
+
+.branch-card-content p {
+  color: #756654;
+  font-size: 14px;
+  min-height: 72px;
+}
+
+.branch-card-button {
+  display: inline-block;
+  margin-top: 15px;
+  color: #596B50;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid #A88462;
+  padding-bottom: 5px;
+  transition: color 0.2s ease;
+}
+
+.branch-card-button:hover {
+  color: #A15E32;
+}
+
+/* Closing invitation */
+.branches-invitation {
+  padding: 85px 24px;
+  text-align: center;
+  background: #596B50;
+  color: #F7F0E4;
+}
+
+.branches-invitation h2 {
+  color: #F7F0E4;
+  font-size: clamp(30px, 4vw, 44px);
+  max-width: 750px;
+  margin: 0 auto 15px;
+}
+
+.branches-invitation p {
+  color: #E5E5D7;
+  margin: 0 auto 28px;
+}
+
+.branches-contact-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #E2D1B7;
+  color: #3A2B20;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.branches-contact-button:hover {
+  background: #FFFFFF;
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .branches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .branches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .branches-list-section {
+    padding: 70px 20px;
+  }
+
+  .branch-card-image {
+    height: 230px;
+  }
+}

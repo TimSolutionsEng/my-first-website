@@ -1,0 +1,211 @@
+
+.media-page {
+  background: #F6F0ED;
+}
+
+/* Page introduction */
+.media-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgba(47, 25, 39, 0.88), rgba(47, 25, 39, 0.93)),
+    url('/images/hero-worship.jpg') center/cover;
+}
+
+.media-hero-content {
+  max-width: 800px;
+}
+
+.media-label {
+  display: inline-block;
+  color: #D2A18E;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.media-hero h1 {
+  color: #F6F0ED;
+  font-size: clamp(40px, 6vw, 64px);
+  margin: 0 0 20px;
+}
+
+.media-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #E6D6DC;
+  font-size: 17px;
+}
+
+/* Introduction */
+.media-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 95px 25px;
+  text-align: center;
+}
+
+.media-intro h2 {
+  color: #452C3B;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 20px;
+}
+
+.media-intro p {
+  color: #75636D;
+  font-size: 16px;
+}
+
+/* Gallery */
+.media-gallery-section {
+  padding: 90px 30px 100px;
+  background: #E9DDE1;
+}
+
+.media-gallery-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.media-gallery-heading h2 {
+  color: #452C3B;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 15px;
+}
+
+.media-gallery-heading p {
+  color: #75636D;
+}
+
+.media-gallery-grid {
+  max-width: 1150px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  grid-template-rows: repeat(2, 250px);
+  gap: 20px;
+}
+
+.media-gallery-item {
+  position: relative;
+  overflow: hidden;
+  min-height: 230px;
+  background: #452C3B;
+}
+
+.media-gallery-large {
+  grid-row: span 2;
+}
+
+.media-gallery-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.media-gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.media-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 25px;
+  background: linear-gradient(transparent, rgba(30, 18, 27, 0.85));
+}
+
+.media-gallery-overlay span {
+  color: #D2A18E;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.media-gallery-overlay h3 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin: 9px 0 0;
+}
+
+.media-gallery-note {
+  max-width: 650px;
+  margin: 55px auto 0;
+  text-align: center;
+}
+
+.media-gallery-note h3 {
+  color: #452C3B;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.media-gallery-note p {
+  color: #75636D;
+  font-size: 14px;
+}
+
+/* Closing invitation */
+.media-invitation {
+  padding: 90px 24px;
+  text-align: center;
+  background: #452C3B;
+}
+
+.media-invitation h2 {
+  color: #F6F0ED;
+  font-size: clamp(32px, 4vw, 45px);
+  margin: 0 0 15px;
+}
+
+.media-invitation p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: #E6D6DC;
+}
+
+.media-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #D2A18E;
+  color: #452C3B;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.media-button:hover {
+  background: #EBD0C6;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .media-gallery-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 260px);
+  }
+
+  .media-gallery-large {
+    grid-row: auto;
+  }
+
+  .media-gallery-section {
+    padding: 70px 20px;
+  }
+}
+
+@media (max-width: 500px) {
+  .media-intro {
+    padding-block: 70px;
+  }
+}

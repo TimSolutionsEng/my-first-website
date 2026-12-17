@@ -1,0 +1,188 @@
+
+.sermons-page {
+  background: #F3F0E8;
+}
+
+/* Page introduction */
+.sermons-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px;
+  background:
+    linear-gradient(rgba(17, 28, 47, 0.89), rgba(17, 28, 47, 0.93)),
+    url('/images/hero-preaching.jpg') center/cover;
+}
+
+.sermons-hero-content {
+  max-width: 800px;
+}
+
+.sermons-label {
+  display: inline-block;
+  color: #C9A76A;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.sermons-hero h1 {
+  color: #F3F0E8;
+  font-size: clamp(38px, 6vw, 64px);
+  margin: 0 0 20px;
+}
+
+.sermons-hero p {
+  max-width: 650px;
+  margin: auto;
+  color: #D8DDE5;
+  font-size: 17px;
+}
+
+/* Introduction */
+.sermons-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 95px 25px;
+  text-align: center;
+}
+
+.sermons-intro h2 {
+  color: #192A43;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 20px;
+}
+
+.sermons-intro p {
+  color: #626B78;
+  font-size: 16px;
+}
+
+/* Sermon library */
+.sermons-library {
+  padding: 90px 25px 100px;
+  background: #E2E5E8;
+}
+
+.sermons-library-heading {
+  max-width: 700px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.sermons-library-heading h2 {
+  color: #192A43;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 0 0 15px;
+}
+
+.sermons-library-heading p {
+  color: #626B78;
+}
+
+.sermons-empty {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 30px;
+  text-align: center;
+  background: #F3F0E8;
+  border-top: 3px solid #C9A76A;
+  box-shadow: 0 12px 35px rgba(25, 42, 67, 0.08);
+}
+
+.sermons-empty-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #192A43;
+  color: #F3F0E8;
+  font-size: 19px;
+}
+
+.sermons-empty h3 {
+  color: #192A43;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.sermons-empty p {
+  color: #626B78;
+  font-size: 14px;
+}
+
+/* Scripture */
+.sermons-scripture {
+  padding: 95px 25px;
+  text-align: center;
+  background: #192A43;
+}
+
+.sermons-scripture blockquote {
+  max-width: 850px;
+  margin: 15px auto 25px;
+  color: #F3F0E8;
+  font-family: Georgia, serif;
+  font-size: clamp(23px, 3.5vw, 35px);
+  line-height: 1.5;
+}
+
+.sermons-scripture p {
+  color: #C9A76A;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Closing invitation */
+.sermons-invitation {
+  padding: 90px 24px;
+  text-align: center;
+  background: #C9A76A;
+}
+
+.sermons-invitation h2 {
+  color: #192A43;
+  font-size: clamp(32px, 4vw, 45px);
+  margin: 0 0 15px;
+}
+
+.sermons-invitation p {
+  max-width: 600px;
+  margin: 0 auto 28px;
+  color: #344154;
+}
+
+.sermons-button {
+  display: inline-block;
+  padding: 14px 25px;
+  background: #192A43;
+  color: #F3F0E8;
+  font-weight: bold;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.sermons-button:hover {
+  background: #304665;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .sermons-intro {
+    padding-block: 70px;
+  }
+
+  .sermons-library {
+    padding: 70px 20px;
+  }
+
+  .sermons-empty {
+    padding: 40px 20px;
+  }
+}
