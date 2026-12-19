@@ -1,8 +1,14 @@
-// Temporary homepage slides.
-// Later, this service will retrieve slides from Firebase Firestore.
 
-export async function getHomepageSlides() {
-  return [
+import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore'
+import { db } from './firebaseServices'
+
+const homepageRef = doc(db, 'siteContent', 'homepage')
+
+// Default homepage content used when Firestore has no homepage document yet.
+const defaultHomepage = {
+  published: true,
+
+  slides: [
     {
       id: 'slide-1',
       image: '/images/hero-worship.jpg',
@@ -30,39 +36,69 @@ export async function getHomepageSlides() {
       buttonText: 'About Our Church',
       buttonLink: '/about',
     },
-  ]
-}
+  ],
 
-// Temporary welcome section content.
-// Later, this will be retrieved from Firebase Firestore.
-
-export async function getHomepageWelcome() {
-  return {
+  welcome: {
     heading: 'Welcome to Divine Harvesters Christian Ministries',
     description:
       'A place to worship, grow in faith, build fellowship and serve our community.',
     buttonText: 'Learn More About Us',
     buttonLink: '/about',
-  }
-}
+  },
 
-// Temporary homepage About section content.
-// Later, this will be retrieved from Firebase Firestore.
-
-export async function getHomepageAbout() {
-  return {
+  about: {
     image: '/images/hero-congregation.jpg',
     heading: 'About Divine Harvesters Christian Ministries',
     description:
       'Divine Harvesters Christian Ministries is a place where people come together to worship God, grow in faith, build meaningful relationships and serve their communities.',
     buttonText: 'Discover Our Church',
     buttonLink: '/about',
+  },
+}
+
+// Retrieve homepage content.
+export async function getHomepageContent() {
+  const snapshot = await getDoc(homepageRef)
+
+  if (!snapshot.exists()) {
+    return defaultHomepage
+  }
+
+  return {
+    ...defaultHomepage,
+    ...snapshot.data(),
   }
 }
 
-// Temporary homepage branch data.
-// Later, this will be retrieved from Firebase Firestore.
+// Save homepage content.
+export async function saveHomepageContent(content) {
+  await setDoc(
+    homepageRef,
+    {
+      ...content,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  )
+}
 
+// Existing functions used by the public homepage.
+export async function getHomepageSlides() {
+  const content = await getHomepageContent()
+  return content.slides
+}
+
+export async function getHomepageWelcome() {
+  const content = await getHomepageContent()
+  return content.welcome
+}
+
+export async function getHomepageAbout() {
+  const content = await getHomepageContent()
+  return content.about
+}
+
+// Temporary homepage branch data.
 export async function getHomepageBranches() {
   return [
     {

@@ -23,11 +23,24 @@ export function monitorAuth(callback) {
   return onAuthStateChanged(auth, callback)
 }
 
-// Check the trusted administrator role.
-export async function checkAdminRole(user) {
-  if (!user) return false
+// Retrieve the trusted administrator role.
+export async function getAdminRole(user) {
+  if (!user) return null
 
   const tokenResult = await getIdTokenResult(user, true)
 
-  return tokenResult.claims.admin === true
+  const role = tokenResult.claims.role
+
+  if (role === 'super_admin' || role === 'content_admin') {
+    return role
+  }
+
+  return null
+}
+
+// Check whether the user has an administrator role.
+export async function checkAdminRole(user) {
+  const role = await getAdminRole(user)
+
+  return role !== null
 }

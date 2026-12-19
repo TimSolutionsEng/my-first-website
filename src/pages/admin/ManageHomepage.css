@@ -1,0 +1,145 @@
+
+.manage-homepage {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #24352d;
+}
+
+.manage-homepage-header {
+  margin-bottom: 35px;
+}
+
+.manage-homepage-header > span {
+  color: #b45d32;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.manage-homepage-header h1 {
+  font-size: 2.2rem;
+  margin: 10px 0;
+}
+
+.manage-homepage-header p {
+  color: #6d786f;
+}
+
+.manage-homepage-section {
+  background: #fff;
+  border: 1px solid #e8e2d6;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+.manage-homepage-section h2 {
+  color: #1e3a2e;
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+}
+
+.manage-homepage-section > p {
+  color: #6d786f;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+.homepage-slide-editor {
+  border: 1px solid #e8e2d6;
+  border-radius: 10px;
+  padding: 22px;
+  margin: 20px 0;
+  background: #faf9f6;
+}
+
+.homepage-slide-editor h3 {
+  color: #1e3a2e;
+  margin-top: 0;
+}
+
+.manage-homepage label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #35483d;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.manage-homepage input,
+.manage-homepage textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d9ded8;
+  border-radius: 7px;
+  background: #fff;
+  color: #24352d;
+  font: inherit;
+}
+
+.manage-homepage textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.manage-homepage input:focus,
+.manage-homepage textarea:focus {
+  outline: 2px solid #7fb3b8;
+  border-color: #2e6f73;
+}
+
+.homepage-add-button,
+.homepage-remove-button,
+.homepage-save-area button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.homepage-add-button {
+  background: #e6eee8;
+  color: #1e3a2e;
+}
+
+.homepage-remove-button {
+  background: #f8e8e4;
+  color: #a33e2c;
+}
+
+.homepage-save-area {
+  padding: 20px 0 40px;
+}
+
+.homepage-save-area button {
+  background: #1e3a2e;
+  color: #fff;
+  padding: 15px 24px;
+}
+
+.homepage-save-area button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.homepage-save-area p {
+  color: #1e6b43;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .manage-homepage-section {
+    padding: 18px;
+  }
+
+  .homepage-slide-editor {
+    padding: 16px;
+  }
+
+  .manage-homepage-header h1 {
+    font-size: 1.7rem;
+  }
+}
