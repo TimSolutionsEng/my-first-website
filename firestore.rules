@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check whether the signed-in user is an administrator.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.role in [
+          'super_admin',
+          'content_admin'
+        ];
+    }
+
+    // Check whether the user is the Super Admin.
+    function isSuperAdmin() {
+      return request.auth != null
+        && request.auth.token.role == 'super_admin';
+    }
+
+    // Homepage content.
+    match /siteContent/homepage {
+      // Public visitors can read published content.
+      // Administrators can read published or unpublished content.
+      allow read: if isAdmin()
+        || resource.data.get('published', false) == true;
+
+      // Both administrator roles can create and edit homepage content.
+      allow create, update: if isAdmin();
+
+      // Only the Super Admin can delete the homepage document.
+      allow delete: if isSuperAdmin();
+    }
+    // Church events.
+match /events/{eventId} {
+
+  // Visitors can only read published events.
+  // Administrators can read all events, including drafts.
+  allow read: if isAdmin()
+    || resource.data.get('published', false) == true;
+
+  // Administrators can create and update events.
+  allow create, update: if isAdmin();
+
+  // Administrators can delete events.
+  allow delete: if isAdmin();
+}
+    // All other collections remain inaccessible until explicitly configured.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

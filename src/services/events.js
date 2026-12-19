@@ -1,0 +1,64 @@
+
+import {
+  collection,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  doc,
+  serverTimestamp,
+} from 'firebase/firestore'
+
+import { db } from './firebaseServices'
+
+// Reference to the events collection in Firestore.
+const eventsCollection = collection(db, 'events')
+
+// Retrieve all church events.
+export async function getEvents() {
+  const snapshot = await getDocs(eventsCollection)
+
+  return snapshot.docs.map((document) => ({
+    id: document.id,
+    ...document.data(),
+  }))
+}
+
+// Create a new church event.
+export async function createEvent(eventData) {
+  const newEvent = {
+    ...eventData,
+    published: false,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  }
+
+  return await addDoc(eventsCollection, newEvent)
+}
+
+// Update an existing church event.
+export async function updateEvent(eventId, eventData) {
+  const eventReference = doc(db, 'events', eventId)
+
+  await updateDoc(eventReference, {
+    ...eventData,
+    updatedAt: serverTimestamp(),
+  })
+}
+
+// Publish or unpublish an event.
+export async function setEventPublished(eventId, published) {
+  const eventReference = doc(db, 'events', eventId)
+
+  await updateDoc(eventReference, {
+    published,
+    updatedAt: serverTimestamp(),
+  })
+}
+
+// Delete a church event.
+export async function deleteEvent(eventId) {
+  const eventReference = doc(db, 'events', eventId)
+
+  await deleteDoc(eventReference)
+}

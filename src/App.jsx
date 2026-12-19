@@ -1,7 +1,8 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import MainLayout from './layouts/MainLayout'
+import AdminLayout from './layouts/AdminLayout'
 import './App.css'
+
 import Home from './pages/Home'
 import About from './pages/About'
 import Branches from './pages/Branches'
@@ -12,16 +13,12 @@ import Sermons from './pages/Sermons'
 import Media from './pages/Media'
 import Events from './pages/Events'
 import Contact from './pages/Contact'
-import AdminLogin from './pages/admin/AdminLogin'
 
-function PagePlaceholder({ title }) {
-  return (
-    <section className="container" style={{ paddingBlock: '80px' }}>
-      <h1>{title}</h1>
-      <p>This page is under construction.</p>
-    </section>
-  )
-}
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminGuard from './components/AdminGuard'
+import Dashboard from './pages/admin/Dashboard'
+import ManageHomepage from './pages/admin/ManageHomepage'
+import ManageEvents from './pages/admin/ManageEvents'
 
 function App() {
   return (
@@ -41,15 +38,22 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Route>
 
-        {/* Administrator area — separate from public layout */}
+        {/* Administrator login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* Protected administrator area */}
         <Route
-          path="/admin/login"
-          element={<AdminLogin />}
-          />
-        <Route
-          path="/admin/dashboard"
-          element={<PagePlaceholder title="Admin Dashboard" />}
-        />
+          path="/admin"
+          element={
+            <AdminGuard>
+              <AdminLayout />
+            </AdminGuard>
+          }
+        >
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="homepage" element={<ManageHomepage />} />
+          <Route path="events" element={<ManageEvents />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
