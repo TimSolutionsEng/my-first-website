@@ -6,6 +6,8 @@ import {
   updateDoc,
   deleteDoc,
   doc,
+  query,
+  where,
   serverTimestamp,
 } from 'firebase/firestore'
 
@@ -14,7 +16,7 @@ import { db } from './firebaseServices'
 // Reference to the events collection in Firestore.
 const eventsCollection = collection(db, 'events')
 
-// Retrieve all church events.
+// Retrieve all events for administrators.
 export async function getEvents() {
   const snapshot = await getDocs(eventsCollection)
 
@@ -22,6 +24,24 @@ export async function getEvents() {
     id: document.id,
     ...document.data(),
   }))
+}
+
+// Retrieve published events for public website visitors.
+export async function getPublishedEvents() {
+  const publishedEventsQuery = query(
+    eventsCollection,
+    where('published', '==', true)
+  )
+
+  const snapshot = await getDocs(publishedEventsQuery)
+
+  const events = snapshot.docs.map((document) => ({
+    id: document.id,
+    ...document.data(),
+  }))
+
+  // Sort events by date, starting with the earliest.
+  return events.sort((a, b) => a.date.localeCompare(b.date))
 }
 
 // Create a new church event.

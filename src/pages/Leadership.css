@@ -83,6 +83,7 @@
   color: #68665D;
 }
 
+/* Empty state */
 .leadership-empty {
   max-width: 650px;
   margin: auto;
@@ -115,6 +116,69 @@
 .leadership-empty p {
   color: #68665D;
   font-size: 14px;
+}
+
+/* Dynamic leadership cards */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 40px auto 0;
+}
+
+.leadership-card {
+  padding: 30px;
+  background: #F7F3EC;
+  border-top: 3px solid #A88462;
+  box-shadow: 0 12px 35px rgba(37, 40, 32, 0.07);
+}
+
+.leadership-card-icon {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #D5C4AE;
+  color: #3A2418;
+  font-size: 25px;
+}
+
+.leadership-card-content h3 {
+  margin: 0 0 8px;
+  color: #252820;
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+
+.leadership-card-role {
+  display: block;
+  margin-bottom: 17px;
+  color: #A45B32;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.leadership-card-content p {
+  margin: 0;
+  color: #68665D;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.leadership-status {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 30px;
+  text-align: center;
+  color: #68665D;
+  background: #F7F3EC;
 }
 
 /* Scripture */
@@ -173,6 +237,12 @@
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 600px) {
   .leadership-intro {
     padding-block: 70px;
@@ -184,5 +254,9 @@
 
   .leadership-empty {
     padding: 40px 20px;
+  }
+
+  .leadership-grid {
+    grid-template-columns: 1fr;
   }
 }

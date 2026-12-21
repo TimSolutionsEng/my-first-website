@@ -1,0 +1,248 @@
+
+.manage-ministries {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #24352d;
+}
+
+.manage-ministries-header {
+  margin-bottom: 32px;
+}
+
+.manage-ministries-header span {
+  color: #b45d32;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.manage-ministries-header h1 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: 2.2rem;
+}
+
+.manage-ministries-header p {
+  color: #777f78;
+}
+
+.ministry-form-section,
+.ministry-list-section {
+  padding: 28px;
+  margin-bottom: 30px;
+  background: #fff;
+  border: 1px solid #e8e1d7;
+  border-radius: 12px;
+}
+
+.ministry-form-section h2,
+.ministry-list-section h2 {
+  margin: 0 0 24px;
+  font-family: Georgia, serif;
+}
+
+.ministry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ministry-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ministry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #34483d;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ministry-form input,
+.ministry-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dedbd3;
+  border-radius: 7px;
+  background: #fffdfa;
+  color: #24352d;
+  font: inherit;
+  font-weight: 400;
+}
+
+.ministry-form input:focus,
+.ministry-form textarea:focus {
+  outline: 2px solid rgba(180, 93, 50, 0.2);
+  border-color: #b45d32;
+}
+
+.ministry-form label small {
+  color: #858b85;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.ministry-description-field textarea {
+  resize: vertical;
+}
+
+.ministry-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ministry-form-actions button,
+.ministry-admin-card-actions button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #204534;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ministry-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ministry-form-actions .ministry-cancel-button {
+  background: #e9e3d8;
+  color: #34483d;
+}
+
+.ministry-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.ministry-list-heading span {
+  color: #777f78;
+  font-size: 0.85rem;
+}
+
+.ministry-empty-state {
+  padding: 35px 15px;
+  text-align: center;
+  background: #faf8f3;
+  border-radius: 8px;
+}
+
+.ministry-empty-state p {
+  color: #777f78;
+}
+
+.ministry-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ministry-admin-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid #e8e1d7;
+  border-radius: 9px;
+}
+
+.ministry-admin-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ministry-admin-card-info h3 {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+}
+
+.ministry-admin-card-info p {
+  color: #747c75;
+  line-height: 1.6;
+}
+
+.ministry-admin-card-info span {
+  color: #777f78;
+  font-size: 0.85rem;
+}
+
+.ministry-admin-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ministry-admin-card-actions button {
+  padding: 9px 12px;
+  font-size: 0.8rem;
+}
+
+.ministry-admin-card-actions .ministry-delete-button {
+  background: #a43c32;
+}
+
+.ministry-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ministry-status.published {
+  background: #e2eee4;
+  color: #28633c;
+}
+
+.ministry-status.draft {
+  background: #f1eadc;
+  color: #80602c;
+}
+
+.ministry-admin-message,
+.ministry-admin-error {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border-radius: 7px;
+}
+
+.ministry-admin-message {
+  background: #e5f0e7;
+  color: #28633c;
+}
+
+.ministry-admin-error {
+  background: #f8e6e3;
+  color: #963d34;
+}
+
+@media (max-width: 700px) {
+  .ministry-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ministry-admin-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ministry-admin-card-actions {
+    width: 100%;
+  }
+
+  .ministry-form-section,
+  .ministry-list-section {
+    padding: 20px;
+  }
+}

@@ -1,3 +1,4 @@
+
 rules_version = '2';
 
 service cloud.firestore {
@@ -18,34 +19,58 @@ service cloud.firestore {
         && request.auth.token.role == 'super_admin';
     }
 
+    // Approved collections containing public church content.
+    // Add future public content collections to this list.
+    function isPublicContentCollection(collection) {
+      return collection in [
+        'events',
+        'announcements',
+        'sermons',
+        'branches',
+        'leadership',
+        'ministries',
+        'media'
+      ];
+    }
+
     // Homepage content.
     match /siteContent/homepage {
-      // Public visitors can read published content.
-      // Administrators can read published or unpublished content.
+
+      // Administrators can read all homepage content.
+      // Visitors can only read published content.
       allow read: if isAdmin()
         || resource.data.get('published', false) == true;
 
-      // Both administrator roles can create and edit homepage content.
+      // Administrators can create and update homepage content.
       allow create, update: if isAdmin();
 
-      // Only the Super Admin can delete the homepage document.
+      // Only the Super Admin can delete homepage content.
       allow delete: if isSuperAdmin();
     }
-    // Church events.
-match /events/{eventId} {
 
-  // Visitors can only read published events.
-  // Administrators can read all events, including drafts.
-  allow read: if isAdmin()
-    || resource.data.get('published', false) == true;
+    // Public church content collections.
+    // Covers events, announcements, sermons, branches,
+    // leadership, ministries and media.
+    match /{collection}/{document=**} {
 
-  // Administrators can create and update events.
-  allow create, update: if isAdmin();
+      // Only approved public content collections are accessible.
+      allow read: if isPublicContentCollection(collection)
+        && (
+          isAdmin()
+          || resource.data.get('published', false) == true
+        );
 
-  // Administrators can delete events.
-  allow delete: if isAdmin();
-}
-    // All other collections remain inaccessible until explicitly configured.
+      // Administrators can create and update content.
+      allow create, update: if isPublicContentCollection(collection)
+        && isAdmin();
+
+      // Administrators can delete content.
+      allow delete: if isPublicContentCollection(collection)
+        && isAdmin();
+    }
+
+    // All other collections remain inaccessible
+    // until explicitly configured.
     match /{document=**} {
       allow read, write: if false;
     }

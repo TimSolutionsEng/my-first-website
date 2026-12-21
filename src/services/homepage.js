@@ -97,36 +97,3 @@ export async function getHomepageAbout() {
   const content = await getHomepageContent()
   return content.about
 }
-
-// Temporary homepage branch data.
-export async function getHomepageBranches() {
-  return [
-    {
-      id: 'branch-1',
-      slug: 'buhweju',
-      name: 'Divine Harvesters Christian Ministries - Buhweju',
-      location: 'Buhweju, Uganda',
-      description:
-        'A place to worship, grow in faith and serve the community.',
-      image: '/images/hero-congregation.jpg',
-    },
-    {
-      id: 'branch-2',
-      slug: 'kikoni',
-      name: 'Divine Harvesters Christian Ministries - Kikoni',
-      location: 'Kikoni, Uganda',
-      description:
-        'Growing together in Christ through worship and fellowship.',
-      image: '/images/hero-worship.jpg',
-    },
-    {
-      id: 'branch-3',
-      slug: 'mbarara',
-      name: 'Divine Harvesters Christian Ministries - Mbarara',
-      location: 'Mbarara, Uganda',
-      description:
-        'Sharing the Word of God and building a community of faith.',
-      image: '/images/hero-preaching.jpg',
-    },
-  ]
-}

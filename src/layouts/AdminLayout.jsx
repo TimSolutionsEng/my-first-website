@@ -1,3 +1,4 @@
+
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { logoutAdmin } from '../services/authService'
 import './AdminLayout.css'
@@ -18,13 +19,12 @@ function AdminLayout() {
     { name: 'Dashboard', path: '/admin/dashboard' },
     { name: 'Homepage', path: '/admin/homepage' },
     { name: 'Branches', path: '/admin/branches' },
-    { name: 'Leadership', path: '/admin/pastors' },
+    { name: 'Leadership', path: '/admin/leadership' },
     { name: 'Ministries', path: '/admin/ministries' },
     { name: 'Sermons', path: '/admin/sermons' },
     { name: 'Media', path: '/admin/media' },
     { name: 'Events', path: '/admin/events' },
     { name: 'Announcements', path: '/admin/announcements' },
-    { name: 'Church Settings', path: '/admin/settings' },
   ]
 
   return (

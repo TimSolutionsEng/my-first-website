@@ -11,6 +11,7 @@ function Navbar() {
     { name: 'Sermons', path: '/sermons' },
     { name: 'Media', path: '/media' },
     { name: 'Events', path: '/events' },
+    { name: 'Announcements', path: '/announcements' },
     { name: 'Contact', path: '/contact' },
   ]
 

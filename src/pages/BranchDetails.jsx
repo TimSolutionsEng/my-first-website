@@ -1,32 +1,30 @@
 
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getHomepageBranches } from '../services/homepage'
+import { getBranchBySlug } from '../services/branches'
 import './BranchDetails.css'
 
 function BranchDetails() {
   const { branchSlug } = useParams()
   const [branch, setBranch] = useState(null)
-  const [loading, setLoading] = useState(true)
+  const [loadedSlug, setLoadedSlug] = useState(null)
 
   useEffect(() => {
     let isMounted = true
 
-    getHomepageBranches()
+    getBranchBySlug(branchSlug)
       .then((data) => {
-        const selectedBranch = data.find(
-          (item) => item.slug === branchSlug
-        )
-
         if (isMounted) {
-          setBranch(selectedBranch || null)
-          setLoading(false)
+          setBranch(data)
+          setLoadedSlug(branchSlug)
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error('Unable to load branch details:', error)
+
         if (isMounted) {
           setBranch(null)
-          setLoading(false)
+          setLoadedSlug(branchSlug)
         }
       })
 
@@ -34,6 +32,8 @@ function BranchDetails() {
       isMounted = false
     }
   }, [branchSlug])
+
+  const loading = loadedSlug !== branchSlug
 
   if (loading) {
     return <p className="branch-loading">Loading branch information...</p>
@@ -55,30 +55,33 @@ function BranchDetails() {
       {/* Branch hero */}
       <section
         className="branch-details-hero"
-        style={{ backgroundImage: `linear-gradient(rgba(15,31,23,.78), rgba(15,31,23,.85)), url("${branch.image}")` }}
+        style={
+          branch.image
+            ? {
+                backgroundImage: `linear-gradient(rgba(15,31,23,.78), rgba(15,31,23,.85)), url("${branch.image}")`,
+              }
+            : {}
+        }
       >
         <div className="branch-details-hero-content">
           <span className="branch-details-label">OUR CHURCH FAMILY</span>
-
           <h1>{branch.name}</h1>
-
           <p>{branch.location}</p>
         </div>
       </section>
 
       {/* Branch introduction */}
       <section className="branch-introduction">
-        <div className="branch-intro-image">
-          <img src={branch.image} alt={branch.name} />
-        </div>
+        {branch.image && (
+          <div className="branch-intro-image">
+            <img src={branch.image} alt={branch.name} />
+          </div>
+        )}
 
         <div className="branch-intro-content">
           <span className="branch-details-label">WELCOME TO OUR BRANCH</span>
-
           <h2>A Place to Worship and Grow</h2>
-
           <p>{branch.description}</p>
-
           <p>
             We welcome you to join our church family
             for worship, fellowship and spiritual growth.
@@ -105,10 +108,14 @@ function BranchDetails() {
           <article className="branch-info-card">
             <span className="branch-info-icon">◷</span>
             <h3>Service Times</h3>
-            {branch.serviceTimes?.length ? (
+
+            {Array.isArray(branch.serviceTimes) &&
+            branch.serviceTimes.length > 0 ? (
               branch.serviceTimes.map((service, index) => (
                 <p key={index}>{service}</p>
               ))
+            ) : branch.serviceTimes ? (
+              <p>{branch.serviceTimes}</p>
             ) : (
               <p>Service schedules will be announced soon.</p>
             )}
@@ -118,6 +125,7 @@ function BranchDetails() {
             <span className="branch-info-icon">⌖</span>
             <h3>Location</h3>
             <p>{branch.location}</p>
+
             {branch.directionsUrl && (
               <a
                 href={branch.directionsUrl}
@@ -142,9 +150,7 @@ function BranchDetails() {
       {/* Closing invitation */}
       <section className="branch-details-invitation">
         <span className="branch-details-label">YOU ARE WELCOME</span>
-
         <h2>We Would Love to See You</h2>
-
         <p>Come and worship with us. There is a place for you here.</p>
 
         <Link to="/contact" className="branch-details-button">

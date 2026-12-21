@@ -1,0 +1,316 @@
+
+.manage-sermons {
+  padding: 30px;
+  color: #302a26;
+}
+
+.manage-sermons-header {
+  margin-bottom: 35px;
+}
+
+.manage-sermons-eyebrow {
+  color: #a16d43;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.manage-sermons-header h1 {
+  margin: 12px 0;
+  font-family: Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.manage-sermons-header p {
+  color: #766b62;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Sermon form */
+.sermon-form-section,
+.sermon-list-section {
+  margin-bottom: 35px;
+  padding: 28px;
+  background: #fffaf4;
+  border: 1px solid #eadccc;
+  border-radius: 6px;
+}
+
+.sermon-form-section h2,
+.sermon-list-heading h2 {
+  margin: 0 0 25px;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.sermon-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.sermon-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sermon-form-full {
+  grid-column: 1 / -1;
+}
+
+.sermon-form-group label {
+  color: #49372c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sermon-form-group input,
+.sermon-form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  color: #302a26;
+  background: #fff;
+  border: 1px solid #dfd0c0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.sermon-form-group input:focus,
+.sermon-form-group textarea:focus {
+  border-color: #a16d43;
+  box-shadow: 0 0 0 2px rgba(161, 109, 67, 0.12);
+}
+
+.sermon-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.7;
+}
+
+.sermon-form-group small {
+  color: #8b725f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sermon-form-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.sermon-error {
+  color: #9b2929;
+  background: #fceaea;
+}
+
+.sermon-success {
+  color: #28633b;
+  background: #e8f5eb;
+}
+
+.sermon-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sermon-form-actions button,
+.sermon-admin-actions button {
+  padding: 11px 19px;
+  color: #fffaf4;
+  background: #49372c;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.sermon-form-actions button:hover,
+.sermon-admin-actions button:hover {
+  background: #765238;
+}
+
+.sermon-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sermon-form-actions .sermon-cancel-button {
+  color: #49372c;
+  background: #eadccc;
+}
+
+.sermon-form-actions .sermon-cancel-button:hover {
+  background: #dfcbb5;
+}
+
+/* Sermon list */
+.sermon-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.sermon-list-heading h2 {
+  margin: 0;
+}
+
+.sermon-list-heading span {
+  color: #8b725f;
+  font-size: 13px;
+}
+
+.sermon-admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sermon-admin-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #eadccc;
+  border-radius: 5px;
+}
+
+.sermon-admin-info {
+  min-width: 0;
+}
+
+.sermon-status {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.sermon-status.published {
+  color: #28633b;
+  background: #e8f5eb;
+}
+
+.sermon-status.draft {
+  color: #8b5a26;
+  background: #f8eddc;
+}
+
+.sermon-admin-info h3 {
+  margin: 0 0 12px;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.sermon-admin-info p {
+  margin: 6px 0;
+  color: #766b62;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sermon-admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sermon-admin-actions .sermon-publish-button {
+  background: #a16d43;
+}
+
+.sermon-admin-actions .sermon-publish-button:hover {
+  background: #805330;
+}
+
+.sermon-admin-actions .sermon-delete-button {
+  background: #9b3939;
+}
+
+.sermon-admin-actions .sermon-delete-button:hover {
+  background: #762929;
+}
+
+.sermon-list-empty {
+  padding: 40px 20px;
+  color: #766b62;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #eadccc;
+  border-radius: 4px;
+}
+
+.sermon-list-empty h3 {
+  margin: 0 0 10px;
+  color: #302a26;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+  .manage-sermons {
+    padding: 20px 15px;
+  }
+
+  .sermon-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sermon-form-full {
+    grid-column: auto;
+  }
+
+  .sermon-admin-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sermon-admin-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sermon-form-section,
+  .sermon-list-section {
+    padding: 20px 15px;
+  }
+
+  .manage-sermons-header h1 {
+    font-size: 30px;
+  }
+
+  .sermon-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sermon-admin-actions button {
+    flex: 1;
+  }
+}

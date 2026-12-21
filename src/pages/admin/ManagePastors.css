@@ -1,0 +1,260 @@
+
+.manage-pastors {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #24352d;
+}
+
+.manage-pastors-header {
+  margin-bottom: 35px;
+}
+
+.manage-pastors-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #b45d32;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.manage-pastors-header h1 {
+  margin: 0 0 10px;
+  color: #24352d;
+  font-size: 2rem;
+}
+
+.manage-pastors-header p,
+.pastors-section-heading p {
+  color: #737b74;
+  line-height: 1.6;
+}
+
+.pastors-form-section,
+.pastors-list-section {
+  margin-bottom: 35px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid #e8e1d7;
+  border-radius: 10px;
+}
+
+.pastors-section-heading {
+  margin-bottom: 25px;
+}
+
+.pastors-section-heading h2 {
+  margin: 0 0 8px;
+  color: #24352d;
+  font-size: 1.4rem;
+}
+
+.pastors-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pastors-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pastors-form-group label {
+  color: #35463b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pastors-form-group input,
+.pastors-form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #d9d8d0;
+  border-radius: 6px;
+  background: #fff;
+  color: #24352d;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.pastors-form-group textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+.pastors-form-group input:focus,
+.pastors-form-group textarea:focus {
+  outline: none;
+  border-color: #a88462;
+  box-shadow: 0 0 0 3px rgba(168, 132, 98, 0.12);
+}
+
+.pastors-form-actions,
+.pastor-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pastors-form-actions button,
+.pastor-item-actions button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 5px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pastors-save-button {
+  background: #294b39;
+  color: #fff;
+}
+
+.pastors-save-button:hover {
+  background: #1d382b;
+}
+
+.pastors-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pastors-cancel-button {
+  background: #e9e5dd;
+  color: #35463b;
+}
+
+.pastors-cancel-button:hover {
+  background: #dcd5c9;
+}
+
+.pastors-message,
+.pastors-error {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+
+.pastors-message {
+  background: #e7f2e9;
+  color: #285b35;
+}
+
+.pastors-error {
+  background: #f8e8e5;
+  color: #9b3027;
+}
+
+.pastors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pastor-item {
+  padding: 22px;
+  border: 1px solid #e8e1d7;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.pastor-item-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pastor-item-heading h3 {
+  margin: 0;
+  color: #24352d;
+  font-size: 1.15rem;
+}
+
+.pastor-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pastor-status.published {
+  background: #e3f1e5;
+  color: #286337;
+}
+
+.pastor-status.draft {
+  background: #f3ead9;
+  color: #8a602f;
+}
+
+.pastor-role {
+  margin: 10px 0;
+  color: #a45b32;
+  font-weight: 600;
+}
+
+.pastor-bio {
+  margin: 0 0 18px;
+  color: #737b74;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.pastor-edit-button {
+  background: #e8e1d7;
+  color: #35463b;
+}
+
+.pastor-edit-button:hover {
+  background: #d9d0c3;
+}
+
+.pastor-publish-button {
+  background: #294b39;
+  color: #fff;
+}
+
+.pastor-publish-button:hover {
+  background: #1d382b;
+}
+
+.pastor-delete-button {
+  background: #f5e5e2;
+  color: #a33c32;
+}
+
+.pastor-delete-button:hover {
+  background: #ebd1cc;
+}
+
+.pastors-empty,
+.pastors-status {
+  padding: 30px;
+  text-align: center;
+  color: #737b74;
+}
+
+.pastors-empty h3 {
+  color: #24352d;
+}
+
+@media (max-width: 600px) {
+  .pastors-form-section,
+  .pastors-list-section {
+    padding: 20px;
+  }
+
+  .pastor-item {
+    padding: 18px;
+  }
+
+  .pastor-item-actions button {
+    flex: 1;
+  }
+}

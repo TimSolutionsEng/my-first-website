@@ -1,8 +1,41 @@
 
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getPublishedMinistries } from '../services/ministries'
 import './Ministries.css'
 
 function Ministries() {
+  const [ministries, setMinistries] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    let isMounted = true
+
+    getPublishedMinistries()
+      .then((data) => {
+        if (isMounted) {
+          setMinistries(data)
+        }
+      })
+      .catch((err) => {
+        console.error('Unable to load ministries:', err)
+
+        if (isMounted) {
+          setError(true)
+        }
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
   return (
     <div className="ministries-page">
 
@@ -48,16 +81,77 @@ function Ministries() {
           </p>
         </div>
 
-        <div className="ministries-placeholder">
-          <div className="ministries-placeholder-icon">✦</div>
-
-          <h3>Our Ministry Teams</h3>
-
-          <p>
-            Ministry names, descriptions, photographs
-            and leaders will be published here.
+        {loading ? (
+          <p className="ministries-status">
+            Loading our ministries...
           </p>
-        </div>
+        ) : error ? (
+          <p className="ministries-status">
+            We could not load our ministries. Please try again later.
+          </p>
+        ) : ministries.length === 0 ? (
+          <div className="ministries-placeholder">
+            <div className="ministries-placeholder-icon">✦</div>
+
+            <h3>Our Ministry Teams</h3>
+
+            <p>
+              Our ministry information will be published here soon.
+            </p>
+          </div>
+        ) : (
+          <div className="ministries-grid">
+            {ministries.map((ministry) => (
+              <article
+                className="ministry-card"
+                key={ministry.id}
+              >
+                <div className="ministry-card-icon">✦</div>
+
+                <div className="ministry-card-content">
+                  <h3>{ministry.name}</h3>
+
+                  <p>{ministry.description}</p>
+
+                  {ministry.leader && (
+                    <div className="ministry-card-detail">
+                      <strong>Ministry Leader:</strong>
+                      <span>{ministry.leader}</span>
+                    </div>
+                  )}
+
+                  {ministry.meetingDays && (
+                    <div className="ministry-card-detail">
+                      <strong>Meeting Days:</strong>
+                      <span>{ministry.meetingDays}</span>
+                    </div>
+                  )}
+
+                  {ministry.meetingTime && (
+                    <div className="ministry-card-detail">
+                      <strong>Meeting Time:</strong>
+                      <span>{ministry.meetingTime}</span>
+                    </div>
+                  )}
+
+                  {ministry.phone && (
+                    <div className="ministry-card-detail">
+                      <strong>Contact:</strong>
+                      <span>{ministry.phone}</span>
+                    </div>
+                  )}
+
+                  {ministry.email && (
+                    <div className="ministry-card-detail">
+                      <strong>Email:</strong>
+                      <span>{ministry.email}</span>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Scripture */}

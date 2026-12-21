@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getHomepageBranches } from '../services/homepage'
+import { getPublishedBranches } from '../services/branches'
 import './Branches.css'
 
 function Branches() {
@@ -10,11 +10,15 @@ function Branches() {
   useEffect(() => {
     let isMounted = true
 
-    getHomepageBranches().then((data) => {
-      if (isMounted) {
-        setBranches(data)
-      }
-    })
+    getPublishedBranches()
+      .then((data) => {
+        if (isMounted) {
+          setBranches(data)
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load branches:', error)
+      })
 
     return () => {
       isMounted = false
@@ -55,7 +59,10 @@ function Branches() {
           {branches.map((branch) => (
             <article className="branch-card" key={branch.id}>
               <div className="branch-card-image">
-                <img src={branch.image} alt={branch.name} />
+                {branch.image && (
+                  <img src={branch.image} alt={branch.name} />
+                )}
+
                 <span className="branch-location">
                   {branch.location}
                 </span>
@@ -80,6 +87,12 @@ function Branches() {
             </article>
           ))}
         </div>
+
+        {branches.length === 0 && (
+          <p className="branches-empty-message">
+            Our branch locations will be available here soon.
+          </p>
+        )}
       </section>
 
       {/* Closing invitation */}

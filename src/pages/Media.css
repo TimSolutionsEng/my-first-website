@@ -209,3 +209,8 @@
     padding-block: 70px;
   }
 }
+.media-loading {
+  text-align: center;
+  color: #75636D;
+  padding: 30px;
+}
