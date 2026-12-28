@@ -36,3 +36,8 @@ admin-tools/credentials/
 .firebase/
 firebase-debug.log
 firestore-debug.log
+# Temporary website testing images
+public/images/hero-congregation.jpg
+public/images/hero-preaching.jpg
+public/images/hero-worship.jpg
+src/assets/hero.png
